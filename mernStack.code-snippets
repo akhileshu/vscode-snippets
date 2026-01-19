@@ -1,0 +1,430 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+
+	// forntend
+"Import CSS Module": {
+  "scope": "javascript,typescript,javascriptreact",//can also include jsx (react's html) , javascriptreact- .jsx in vite react app ,similarly you can add typescriptreact for .tsx in vite react app
+  "prefix": "importCss",
+  "body": [
+    "import styles from '.${1:}/${2:ComponentName}.module.css';"
+  ],
+  "description": "Import CSS module with dynamic file path , component name , in react app"
+},
+
+ "React Context Provider": {
+  "prefix": ["contextProvider","cP"],
+  "body": [
+   "import React, { useState } from 'react';",
+   "",
+   "// Create the context",
+   "export const ${1:MyContext}Context = React.createContext();//can define structure of context as argm't",
+   "",
+   "// Provider component",
+   "export function ${1:MyContext}Provider({ children }) {",
+   "const [${3:state}, set${4:State}] = useState(${5:null});",
+   "",
+   " return (",
+   "  <${1:MyContext}Context.Provider value={{ ${3:state}, set${4:State} }}>",
+   "   {children}",
+   "  </${1:MyContext}Context.Provider>",
+   " );",
+   "}",
+  ],
+  "description": "React Context Provider"
+ }
+
+"useContext Extract": {
+    "prefix": ["useContext","uC"],
+    "body": [
+      "const { ${1:contextValue}, set${2:ContextValue} } = useContext(${3:MyContext}Context);",
+      "",
+    ],
+    "description": "Extract values from the context using useContext hook"
+  },
+
+"Axios HTTP Request Function": {
+  "scope": "javascript,typescript,javascriptreact",
+  "prefix": ["axiosReqFn", "apiReqFn"],
+  "body": [
+    "const ${1:functionName} = async () => {",
+    "  try {",
+    "    // Basic structure: axios.method(endpoint, data, {params: {}, headers: {}})",
+    "    const response = await axios.${2|get,post,put,patch,delete|}('${3:endpoint}', ${4:data}, {",
+    "      // Params and headers take an object; in Express, params evaluated as req.query",
+    "      params: ${5:{}} ,",
+    "    });",
+    "    console.log(response.data);",
+    "    return response.data;",
+    "  } catch (error) {",
+    "    console.error('Error:', error);",
+    "    throw error;",
+    "  }",
+    "};",
+    "",
+  ],
+  "description": "Axios HTTP Request inside an arrow function with try-catch block"
+}
+
+"Async Arrow Function": {
+  "scope": "javascript,typescript,javascriptreact",
+  "prefix": "asyncArFn",
+  "body": [
+    "const ${1:functionName} = async (${2:params}) => {",
+    "  $0",
+    "};"
+  ],
+  "description": "Async Arrow Function"
+}
+
+"Map Over List and Render Components": {
+  "scope": "javascript,typescript,javascriptreact",
+  "prefix": ["mapComponent","renderList"],
+  "body": [
+    "<div>",
+    "  {${1:items}.map((${2:item}) => {",
+    "    return <${3:YourComponentName} key={${2:item}.${4:id}} ${5:propName}={${2:item}} />",
+    "  })}",
+    "</div>"
+  ],
+  "description": "Map over a list and render a component for each item in reactjs"
+}
+
+"React PropType": {
+  "scope": "javascript,typescript,javascriptreact",
+  "prefix": "propT",
+  "body": [
+    "${1:propName}: PropTypes.${2|string,number,array,bool,object,func,element|},"
+    "$0"
+  ],
+  "description": "React PropType for component prop"   
+}
+
+"React required PropType": {
+  "scope": "javascript,typescript,javascriptreact",
+  "prefix": "propTR",
+  "body": [
+    "${1:propName}: PropTypes.${2|string,number,array,bool,object,func,element|}.isRequired,"
+    "$0"
+  ],
+  "description": "React required PropType for component prop"
+}
+
+"React Default Props": {
+  "scope": "javascript,typescript,javascriptreact",
+  "prefix": "defprops",
+  "body": [
+    "${1:ComponentName}.defaultProps = {",
+    "  ${2:propName}: ${3:defaultValue},",
+    "  $0"
+    "};"
+  ],
+  "description": "Set default props for a React component"
+}
+
+"Print to console": {
+		"scope": "javascript,typescript,javascriptreact",
+		"prefix": "log",
+		"body": [
+			"console.${2|log,table,count,dir,error,info|}($1);",
+			"$0"
+		],
+		"description": "Log output to console"
+	}
+
+
+// backend
+"Express Router": {
+  "scope": "javascript,typescript",
+  "prefix": "expRouter",
+  "body": [
+    "import express from 'express';",
+    "",
+    "const router = express.Router();",
+    "",
+    "router",
+    "  //.reqType('path', handlerFucntion) ",
+    "  .${1|get,post,put,patch,delete|}('/${2:}', ${3:handlerFn}) ",
+    "  //get more routes by snippet : expRouterRouteNoMw , expRouterRouteMw & trigger intellisense"
+    "  ${4|expRouterRouteNoMw,expRouterRouteMw|}"
+    "  $0"
+    "",
+    "export default router;"
+  ],
+  "description": "Create a  Express.js router with sample route chaining "
+}
+
+"Express App Skeleton": {
+  "scope": "javascript,typescript",
+  "prefix": "expSkeleton",
+  "body": [
+    "// To install necessary npm packages, run the following command in your terminal:",
+    "// npm install express mongoose cookie-parser cors dotenv",
+    "// uncomment and configure app as per need, run app -> node fileName",
+    "",
+    "import express from 'express';",
+    "import cookieParser from 'cookie-parser';",
+    "import cors from 'cors';",
+    "import 'dotenv/config';", 
+    "import path, { dirname } from 'path';",
+    "import { fileURLToPath } from 'url';",
+    "",
+    "// auto import the necessary functions/modules/routes",
+    "// import authRoutes from './routes/auth.js';",
+    "",
+    "const __filename = fileURLToPath(import.meta.url);",
+    "const __dirname = dirname(__filename);",
+    "",
+    "// connectToMongoDB(); // create a module fn to connect with MongoDB",
+    "",
+    "const app = express();",
+    "",
+    "// server build folder",
+    "// app.use(express.static(path.resolve(__dirname, 'build')));",
+    "",
+    "app.use(express.json());",
+    "app.use(express.urlencoded({ extended: true }));",
+    "",
+    "// Uncomment and configure CORS as needed",
+    "// app.use(cors(getCorsOptions())); // create a module fn to set up cors",
+    "// You can alternatively pass this object in cors",
+    "// {",
+    "//   origin: '*',",
+    "//   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],",
+    "//   credentials: true, // Enable cookies and other credentials",
+    "// }",
+    "// app.use(cookieParser());",
+    "",
+    "// import the necessary routes and use them below",
+    "// app.use('/auth', authRoutes);",
+    "// app.use(userRoutes);",
+    "",
+    "// Define a simple route",
+    "app.get('/', (req, res) => {",
+    "  res.send('Hello, Akhilesh! Welcome to your Express app with MongoDB.');",
+    "});",
+    "",
+    "// Uncomment the following block if you want to serve index.html for any other routes (e.g., on page reload)",
+    "// app.get('*', (req, res) => {",
+    "//   res.sendFile(path.resolve(__dirname, 'build', 'index.html')); // Check if 'build' is the correct folder",
+    "// });",
+    "",
+    "// app.use(errorHandler); // create and import an errorHandler fn, also create and use createError fn across the app to maintain the similar error structure",
+    "",
+    "const port = process.env.PORT || 4000;",
+    "app.listen(port, () => console.log(`Server started at portNo ${$port}.`));"//unable to use string literals here because of $ already used for placeholders ,fix by using $$ ex `portNo ${$port}`
+   
+  ],
+  "description": "Express App Skeleton"
+}
+
+"MongoDB Connection Function": {
+  "scope": "javascript,typescript",
+  "prefix": ["mongoConnect","connectToMongoDB"],
+  "body": [
+    "import mongoose from 'mongoose';",
+    "",
+    "const connectToMongoDB = async () => {",
+    "  try {",
+    "    // use localhost uri or atlas uri form .env file",
+    "    const mongoURI = `mongodb://127.0.0.1:27017/${1:yourdbname}`; // Use localhost and default port",
+    "   // const atlasURI= process.env.ATLAS_URI"
+    "",
+    "    await mongoose.connect(mongoURI, {",
+    "      useNewUrlParser: true,",
+    "      useUnifiedTopology: true,",
+    "      // Add additional options as needed",
+    "    });",
+    "    console.log('Connected to MongoDB');",
+    "  } catch (error) {",
+    "    console.error('Error connecting to MongoDB:', error.message);",
+    "    // Handle the error as needed",
+    "  }",
+    "};",
+    "",
+    "// Export the connection function",
+    "export default connectToMongoDB;"
+  ],
+  "description": "MongoDB Connection Function"
+}
+
+"Create Mongoose Schema and Model": {
+  "scope": "javascript,typescript",
+  "prefix": "mongooseModel",
+  "body": [
+    "import mongoose from 'mongoose';",
+    "",
+    "const ${1:name}Schema = new mongoose.Schema({",
+    "  // Your schema fields and types here",
+    "  $0",
+    "}, { timestamps: true });",
+    "",
+    "const ${2:ModelName} = mongoose.model('${2:ModelName}', ${1:name}Schema);",
+    "",
+    "export default ${2:ModelName};"
+  ],
+  // schemaName(camelCase) ,ModelName (PascalCase)
+  "description": "Create Mongoose Schema and Model"
+}
+
+"Mongoose Virtual Property (field) in Schema": {
+  "scope": "javascript,typescript",
+  "prefix": "mongooseVirtual",
+  "body": [
+    "${1:name}Schema.virtual('${2:virtualName}', {",
+    "  get: function () {",
+    "    // Your virtual property logic",
+    "    // Access other fields of the schema: fieldValue = this.${4:fieldName}",
+    "    //return $0",
+    "  },",
+    "  toJSON: { virtuals: true },",
+    "  toObject: { virtuals: true },",
+    "});",
+    "",
+    "// access Virtual field as if it were a regular field when querying for documents",
+    //  const ${3:instance} = await ${3:ModelName}.findById(...);
+    //  const virtualValue = ${3:instance}.${2:virtualName};
+  ],
+  "description": "Mongoose Virtual Property (field) in Schema with toJSON and toObject"
+}
+
+"Mongoose Schema Method": {
+  "scope": "javascript,typescript",
+  "prefix": "mongooseMethod",
+  "body": [
+    "${1:name}Schema.methods.${2:methodName} = function (${3:params}) {",
+    "  // Your method logic",
+    "  // Access other fields of the schema: fieldValue = this.${4:fieldName}",
+    "  //return $0",
+    "  //usage: const result = ${5:instance}.${2:methodName}(${6:argument});"
+    "};",
+    "",
+    
+  ],
+  "description": "Mongoose Schema Method"
+}
+
+
+
+"Express Controller async Function": {
+  "scope": "javascript,typescript",
+  "prefix": ["expCtrlRFn","controllerFn", "reqHandler"],
+  "body": [
+    "export const ${1:functionName} = async (req, res, next) => {",
+    "  try {",
+    "    // Your code here",
+    "    $0",
+    "  } catch (error) {",
+    "    next(error);",
+    "  }",
+    "};"
+  ],
+  "description": "Export Express async Controller Function , create a fn in contoller folder in express app"
+}
+
+"Express Middleware": {"Express Middleware": {
+  "scope": "javascript,typescript",
+  "prefix": ["expMiddleware","middlewareFn"],
+  "body": [
+    "const ${1:middlewareName} = (req, res, next) => {",
+    "  // Your middleware logic here",
+    "    $0",
+    "  // Ensure to call next() to pass control to the next middleware",
+    "};",
+    "",
+    "// Example usage:",
+    "// app.use(${1:middlewareName});"
+  ],
+  "description": "Express Middleware Function"
+}
+
+"Express Route with Parameter": {
+  "scope": "javascript,typescript",
+  "prefix": "expRouteParam",
+  "body": [
+    "app.${1|get,post,put,patch,delete|}('/${2:path}/:${3:param}', ${4:handlerFn});",
+    
+    //  Example usage:,
+    //  app.get('/users/:userId', userController.getUserById);
+  ],
+  "description": "Express Route with Parameter"
+}
+
+"Express Route with Middleware": {
+  "scope": "javascript,typescript",
+  "prefix": "expRouteMiddleware",
+  "body": [
+    "app.${1|get,post,put,patch,delete|}('/${2:path}', ${3:middlewareFn}, ${4:handlerFn});",
+    
+    //  Example usage:
+    //  app.get('/protected-route', ${3:middlewareFn}, ${4:handlerFn});
+  ],
+  "description": "Express Route with Middleware"
+}
+
+"Express Router Route with middleware": {
+  "scope": "javascript,typescript",
+  "prefix": "expRouterRouteMw",
+  "body": [
+    ".${1|get,post,put,patch,delete|}('/${2:path}', ${3:middlewareFn}, ${4:handlerFn})",
+  ],
+  "description": "Express Router Route with middleware, use this while chaining methods on router"
+}
+
+"Express Router Route without Middleware": {
+  "scope": "javascript,typescript",
+  "prefix": "expRouterRouteNoMw",
+  "body": [
+    ".${1|get,post,put,patch,delete|}('/${2:path}', ${3:handlerFn})",
+  ],
+  "description": "Express Router Route without Middleware, use this while chaining methods on router"
+}
+
+"Express Error Handler Middleware": {
+  "scope": "javascript,typescript",
+  "prefix": "expErrorHandler",
+  "body": [
+    "export const errorHandler = (err, req, res, next) => {",
+    "  console.error('Error:', err);",
+    "  const statusCode = err.status || res.statusCode || 500;",
+    "  const errorMessage = err.message || 'Internal Server Error';",
+    "  res.status(statusCode).json({",
+    "    message: errorMessage,",
+    "    stack: process.env.NODE_ENV === 'production' ? '🥞' : err.stack || '',",
+    "  });",
+    "};"
+    // note: err.status is something you explicitly set when creating or throwing an error, while res.statusCode is related to the HTTP status code that will be sent in the response
+  ],
+  "description": "Express Error Handler Middleware"
+}
+
+"Express CreateError Function": {
+  "scope": "javascript,typescript",
+  "prefix": "expCreateError",
+  "body": [
+    "export const createError = (statusCode, message) => {",
+    "  const error = new Error(message);",
+    "  error.status = statusCode;",
+    "  return error;",
+    "};"
+  ],
+  "description": "Express CreateError Function"
+}
+
+
+}
+}

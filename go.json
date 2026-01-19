@@ -1,0 +1,1971 @@
+{
+/*
+search for sections - // ========
+*/
+	// Place your snippets for go here. Each snippet is defined under a snippet name and has a prefix, body and 
+	// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
+	// same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	// ========common=========
+	"Go Package Declaration": {
+		"prefix": "pkg",
+		"body": [
+			"package ${1:main}",
+			"",
+			"import (",
+			"\t\"${2:fmt}\"",
+			"\t$0",
+			")",
+			""
+		],
+		"description": "Basic package declaration with import block"
+	},
+	"Package with Common Imports": {
+		"prefix": "pkgimp",
+		"body": [
+			"package ${1:main}",
+			"",
+			"import (",
+			"\t\"context\"",
+			"\t\"encoding/json\"",
+			"\t\"fmt\"",
+			"\t\"log\"",
+			"\t\"os\"",
+			"\t\"time\"",
+			"\t$0",
+			")",
+			""
+		],
+		"description": "Package with commonly used imports"
+	},
+	"Function Declaration": {
+		"prefix": "func",
+		"body": [
+			"func ${1:functionName}(${2:args}) ${3:error} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Basic function declaration"
+	},
+	"Method Declaration": {
+		"prefix": "method",
+		"body": [
+			"func (${1:receiver}) ${2:MethodName}(${3:args}) ${4:returnType} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Method declaration with receiver"
+	},
+	"Error Return Function": {
+		"prefix": "funcerr",
+		"body": [
+			"func ${1:functionName}(${2:args}) error {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function that returns error"
+	},
+	"Function with Context": {
+		"prefix": "functx",
+		"body": [
+			"func ${1:functionName}(ctx context.Context, ${2:args}) (${3:returnType}, error) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function with context parameter"
+	},
+	"Interface Declaration": {
+		"prefix": "interface",
+		"body": [
+			"type ${1:InterfaceName} interface {",
+			"\t${2:MethodName}(${3:args}) ${4:returnType}",
+			"\t$0",
+			"}"
+		],
+		"description": "Interface declaration"
+	},
+	"Struct Declaration": {
+		"prefix": "struct",
+		"body": [
+			"type ${1:StructName} struct {",
+			"\t${2:FieldName} ${3:string}",
+			"\t$0",
+			"}"
+		],
+		"description": "Struct declaration"
+	},
+	"Struct with JSON Tags": {
+		"prefix": "structjson",
+		"body": [
+			"type ${1:StructName} struct {",
+			"\t${2:FieldName} ${3:string} `json:\"${4:fieldName}\"`",
+			"\t$0",
+			"}"
+		],
+		"description": "Struct with JSON tags"
+	},
+	"Error Check": {
+		"prefix": "err",
+		"body": [
+			"if err != nil {",
+			"\treturn ${1:fmt.Errorf}(\"${2:description}: %w\", err)",
+			"}",
+			"$0"
+		],
+		"description": "Error check with return"
+	},
+	"Error Check with Log": {
+		"prefix": "errlog",
+		"body": [
+			"if err != nil {",
+			"\tlog.Printf(\"${1:error in}: %v\", err)",
+			"\treturn ${2:fmt.Errorf}(\"${3:description}: %w\", err)",
+			"}",
+			"$0"
+		],
+		"description": "Error check with logging"
+	},
+	"Defer with Error Handling": {
+		"prefix": "deferr",
+		"body": [
+			"defer func() {",
+			"\tif err := ${1:resource}.Close(); err != nil {",
+			"\t\tlog.Printf(\"failed to close ${1:resource}: %v\", err)",
+			"\t}",
+			"}()",
+			"$0"
+		],
+		"description": "Defer with error handling"
+	},
+	"If-Else Block": {
+		"prefix": "ifelse",
+		"body": [
+			"if ${1:condition} {",
+			"\t$2",
+			"} else {",
+			"\t$3",
+			"}"
+		],
+		"description": "If-else block"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for ${1:i} := ${2:0}; ${1:i} < ${3:count}; ${1:i}++ {",
+			"\t$0",
+			"}"
+		],
+		"description": "Basic for loop"
+	},
+	"For Range Slice": {
+		"prefix": "forrange",
+		"body": [
+			"for ${1:index}, ${2:value} := range ${3:slice} {",
+			"\t$0",
+			"}"
+		],
+		"description": "For range loop over slice"
+	},
+	"For Range Map": {
+		"prefix": "formap",
+		"body": [
+			"for ${1:key}, ${2:value} := range ${3:map} {",
+			"\t$0",
+			"}"
+		],
+		"description": "For range loop over map"
+	},
+	"Switch Statement": {
+		"prefix": "switch",
+		"body": [
+			"switch ${1:value} {",
+			"case ${2:condition}:",
+			"\t$3",
+			"default:",
+			"\t$4",
+			"}"
+		],
+		"description": "Switch statement"
+	},
+	"Type Switch": {
+		"prefix": "typeswitch",
+		"body": [
+			"switch v := ${1:value}.(type) {",
+			"case ${2:string}:",
+			"\t$3",
+			"default:",
+			"\t$4",
+			"}"
+		],
+		"description": "Type switch statement"
+	},
+	"Make Slice": {
+		"prefix": "makeslice",
+		"body": [
+			"${1:slice} := make([]${2:type}, ${3:0}, ${4:capacity})",
+			"$0"
+		],
+		"description": "Create slice with make"
+	},
+	"Append to Slice": {
+		"prefix": "append",
+		"body": [
+			"${1:slice} = append(${1:slice}, ${2:value})",
+			"$0"
+		],
+		"description": "Append to slice"
+	},
+	"Make Map": {
+		"prefix": "makemap",
+		"body": [
+			"${1:map} := make(map[${2:keyType}]${3:valueType})",
+			"$0"
+		],
+		"description": "Create map with make"
+	},
+	"Map Check Exists": {
+		"prefix": "mapexists",
+		"body": [
+			"if ${1:value}, ${2:ok} := ${3:map}[${4:key}]; ${2:ok} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Check if key exists in map"
+	},
+	"String Builder": {
+		"prefix": "strbuild",
+		"body": [
+			"var ${1:builder} strings.Builder",
+			"${1:builder}.WriteString(${2:value})",
+			"$3 := ${1:builder}.String()",
+			"$0"
+		],
+		"description": "String builder pattern"
+	},
+	"JSON Marshal": {
+		"prefix": "jsonmarshal",
+		"body": [
+			"data, err := json.Marshal(${1:value})",
+			"if err != nil {",
+			"\treturn fmt.Errorf(\"failed to marshal JSON: %w\", err)",
+			"}",
+			"$0"
+		],
+		"description": "JSON marshal with error handling"
+	},
+	"JSON Unmarshal": {
+		"prefix": "jsonunmarshal",
+		"body": [
+			"var ${1:result} ${2:type}",
+			"if err := json.Unmarshal(${3:data}, &${1:result}); err != nil {",
+			"\treturn fmt.Errorf(\"failed to unmarshal JSON: %w\", err)",
+			"}",
+			"$0"
+		],
+		"description": "JSON unmarshal with error handling"
+	},
+	"Read File": {
+		"prefix": "readfile",
+		"body": [
+			"data, err := os.ReadFile(${1:filename})",
+			"if err != nil {",
+			"\treturn fmt.Errorf(\"failed to read file %s: %w\", ${1:filename}, err)",
+			"}",
+			"$0"
+		],
+		"description": "Read file with error handling"
+	},
+	"Write File": {
+		"prefix": "writefile",
+		"body": [
+			"if err := os.WriteFile(${1:filename}, ${2:data}, ${3:0644}); err != nil {",
+			"\treturn fmt.Errorf(\"failed to write file %s: %w\", ${1:filename}, err)",
+			"}",
+			"$0"
+		],
+		"description": "Write file with error handling"
+	},
+	"Goroutine with WaitGroup": {
+		"prefix": "gowg",
+		"body": [
+			"var wg sync.WaitGroup",
+			"wg.Add(${1:1})",
+			"",
+			"go func() {",
+			"\tdefer wg.Done()",
+			"\t$0",
+			"}()",
+			"",
+			"wg.Wait()"
+		],
+		"description": "Goroutine with WaitGroup synchronization"
+	},
+	"Channel Creation": {
+		"prefix": "chan",
+		"body": [
+			"${1:ch} := make(chan ${2:type}${3:, ${4:bufferSize}})",
+			"$0"
+		],
+		"description": "Create channel"
+	},
+	"Select Statement": {
+		"prefix": "select",
+		"body": [
+			"select {",
+			"case ${1:msg} := <-${2:channel}:",
+			"\t$3",
+			"case <-time.After(${4:time.Second}):",
+			"\t$5",
+			"default:",
+			"\t$6",
+			"}"
+		],
+		"description": "Select statement with timeout"
+	},
+	"Mutex Lock": {
+		"prefix": "mutex",
+		"body": [
+			"${1:mu}.Lock()",
+			"defer ${1:mu}.Unlock()",
+			"$0"
+		],
+		"description": "Mutex lock with defer unlock"
+	},
+	"RWMutex Lock": {
+		"prefix": "rwmutex",
+		"body": [
+			"${1:mu}.RLock()",
+			"defer ${1:mu}.RUnlock()",
+			"$0"
+		],
+		"description": "RWMutex read lock with defer unlock"
+	},
+	"HTTP Handler": {
+		"prefix": "httphandler",
+		"body": [
+			"func ${1:handlerName}(w http.ResponseWriter, r *http.Request) {",
+			"\t$0",
+			"}"
+		],
+		"description": "HTTP handler function"
+	},
+	"HTTP GET Request": {
+		"prefix": "httpget",
+		"body": [
+			"resp, err := http.Get(${1:url})",
+			"if err != nil {",
+			"\treturn fmt.Errorf(\"failed to GET %s: %w\", ${1:url}, err)",
+			"}",
+			"defer resp.Body.Close()",
+			"",
+			"$0"
+		],
+		"description": "HTTP GET request with error handling"
+	},
+	"Context With Timeout": {
+		"prefix": "ctxtimeout",
+		"body": [
+			"ctx, cancel := context.WithTimeout(${1:context.Background()}, ${2:time.Second})",
+			"defer cancel()",
+			"$0"
+		],
+		"description": "Context with timeout"
+	},
+	"Unit Test Function": {
+		"prefix": "testfunc",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Unit test function"
+	},
+	"Table Driven Test": {
+		"prefix": "testtable",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\ttests := []struct {",
+			"\t\tname string",
+			"\t\tinput ${2:type}",
+			"\t\texpected ${3:type}",
+			"\t\texpectErr bool",
+			"\t}{",
+			"\t\t{",
+			"\t\t\tname: \"${4:test case}\",",
+			"\t\t\tinput: ${5:value},",
+			"\t\t\texpected: ${6:value},",
+			"\t\t\texpectErr: ${7:false},",
+			"\t\t},",
+			"\t}",
+			"",
+			"\tfor _, tt := range tests {",
+			"\t\tt.Run(tt.name, func(t *testing.T) {",
+			"\t\t\t$0",
+			"\t\t})",
+			"\t}",
+			"}"
+		],
+		"description": "Table-driven test structure"
+	},
+	"Test Subtest": {
+		"prefix": "testrun",
+		"body": [
+			"t.Run(\"${1:test name}\", func(t *testing.T) {",
+			"\t$0",
+			"})"
+		],
+		"description": "Test subtest"
+	},
+	"Benchmark Function": {
+		"prefix": "bench",
+		"body": [
+			"func Benchmark${1:FunctionName}(b *testing.B) {",
+			"\tfor i := 0; i < b.N; i++ {",
+			"\t\t$0",
+			"\t}",
+			"}"
+		],
+		"description": "Benchmark function"
+	},
+	"Log with Fields": {
+		"prefix": "logfields",
+		"body": [
+			"log.Printf(\"${1:message}\", ${2:\"key\", \"value\"})",
+			"$0"
+		],
+		"description": "Structured logging pattern"
+	},
+	"Recover from Panic": {
+		"prefix": "recover",
+		"body": [
+			"defer func() {",
+			"\tif r := recover(); r != nil {",
+			"\t\tlog.Printf(\"recovered from panic: %v\", r)",
+			"\t\t$0",
+			"\t}",
+			"}()"
+		],
+		"description": "Recover from panic"
+	},
+	"Time Parse": {
+		"prefix": "timeparse",
+		"body": [
+			"t, err := time.Parse(${1:time.RFC3339}, ${2:timeString})",
+			"if err != nil {",
+			"\treturn fmt.Errorf(\"failed to parse time: %w\", err)",
+			"}",
+			"$0"
+		],
+		"description": "Parse time with error handling"
+	},
+	"Random String": {
+		"prefix": "randstr",
+		"body": [
+			"const letters = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"",
+			"b := make([]byte, ${1:length})",
+			"for i := range b {",
+			"\tb[i] = letters[rand.Intn(len(letters))]",
+			"}",
+			"return string(b)",
+			"$0"
+		],
+		"description": "Generate random string"
+	},
+	"Get Environment Variable": {
+		"prefix": "getenv",
+		"body": [
+			"${1:value} := os.Getenv(\"${2:VAR_NAME}\")",
+			"if ${1:value} == \"\" {",
+			"\t${1:value} = \"${3:default}\"",
+			"}",
+			"$0"
+		],
+		"description": "Get environment variable with default"
+	},
+	"Execute Command": {
+		"prefix": "execmd",
+		"body": [
+			"cmd := exec.Command(\"${1:command}\", ${2:args})",
+			"output, err := cmd.CombinedOutput()",
+			"if err != nil {",
+			"\treturn fmt.Errorf(\"command failed: %s: %w\", output, err)",
+			"}",
+			"$0"
+		],
+		"description": "Execute command and capture output"
+	},
+	"Pointer Receiver Method": {
+		"prefix": "methodptr",
+		"body": [
+			"func (${1:*receiver}) ${2:MethodName}(${3:args}) ${4:returnType} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Method with pointer receiver"
+	},
+	"Value Receiver Method": {
+		"prefix": "methodval",
+		"body": [
+			"func (${1:receiver}) ${2:MethodName}(${3:args}) ${4:returnType} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Method with value receiver"
+	},
+	"Type Assertion": {
+		"prefix": "typeassert",
+		"body": [
+			"if ${1:value}, ok := ${2:interfaceValue}.(${3:type}); ok {",
+			"\t$0",
+			"}"
+		],
+		"description": "Type assertion with check"
+	},
+	"Worker Pool Pattern": {
+		"prefix": "workerpool",
+		"body": [
+			"type Worker struct {",
+			"\tid int",
+			"\tjobs <-chan ${1:Job}",
+			"\tresults chan<- ${2:Result}",
+			"}",
+			"",
+			"func (w *Worker) Start() {",
+			"\tfor job := range w.jobs {",
+			"\t\tresult := w.process(job)",
+			"\t\tw.results <- result",
+			"\t}",
+			"}",
+			"",
+			"func (w *Worker) process(job ${1:Job}) ${2:Result} {",
+			"\t$0",
+			"}",
+			"",
+			"func StartWorkerPool(numWorkers int, jobs <-chan ${1:Job}, results chan<- ${2:Result}) {",
+			"\tfor i := 0; i < numWorkers; i++ {",
+			"\t\tworker := &Worker{",
+			"\t\t\tid: i,",
+			"\t\t\tjobs: jobs,",
+			"\t\t\tresults: results,",
+			"\t\t}",
+			"\t\tgo worker.Start()",
+			"\t}",
+			"}"
+		],
+		"description": "Worker pool pattern"
+	},
+	"Fan-out Fan-in Pattern": {
+		"prefix": "fanout",
+		"body": [
+			"func fanOut(in <-chan ${1:Input}, workers int) []<-chan ${2:Output} {",
+			"\touts := make([]<-chan ${2:Output}, workers)",
+			"\tfor i := 0; i < workers; i++ {",
+			"\t\tout := make(chan ${2:Output})",
+			"\t\touts[i] = out",
+			"\t\tgo func() {",
+			"\t\t\tdefer close(out)",
+			"\t\t\tfor input := range in {",
+			"\t\t\t\tout <- process(input)",
+			"\t\t\t}",
+			"\t\t}()",
+			"\t}",
+			"\treturn outs",
+			"}",
+			"",
+			"func fanIn(ins ...<-chan ${2:Output}) <-chan ${2:Output} {",
+			"\tout := make(chan ${2:Output})",
+			"\tvar wg sync.WaitGroup",
+			"\twg.Add(len(ins))",
+			"",
+			"\tfor _, in := range ins {",
+			"\t\tgo func(ch <-chan ${2:Output}) {",
+			"\t\t\tdefer wg.Done()",
+			"\t\t\tfor val := range ch {",
+			"\t\t\t\tout <- val",
+			"\t\t\t}",
+			"\t\t}(in)",
+			"\t}",
+			"",
+			"\tgo func() {",
+			"\t\twg.Wait()",
+			"\t\tclose(out)",
+			"\t}()",
+			"",
+			"\treturn out",
+			"}"
+		],
+		"description": "Fan-out fan-in pattern"
+	},
+	"Middleware Pattern": {
+		"prefix": "middleware",
+		"body": [
+			"type Middleware func(http.Handler) http.Handler",
+			"",
+			"func ${1:middlewareName}(next http.Handler) http.Handler {",
+			"\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {",
+			"\t\t$0",
+			"\t\tnext.ServeHTTP(w, r)",
+			"\t})",
+			"}",
+			"",
+			"func Chain(middlewares ...Middleware) Middleware {",
+			"\treturn func(final http.Handler) http.Handler {",
+			"\t\tfor i := len(middlewares) - 1; i >= 0; i-- {",
+			"\t\t\tfinal = middlewares[i](final)",
+			"\t\t}",
+			"\t\treturn final",
+			"\t}",
+			"}"
+		],
+		"description": "HTTP middleware pattern"
+	},
+	"Singleton Pattern": {
+		"prefix": "singleton",
+		"body": [
+			"var (",
+			"\tinstance *${1:Singleton}",
+			"\tonce     sync.Once",
+			")",
+			"",
+			"func GetInstance() *${1:Singleton} {",
+			"\tonce.Do(func() {",
+			"\t\tinstance = &${1:Singleton}{",
+			"\t\t\t$0",
+			"\t\t}",
+			"\t})",
+			"\treturn instance",
+			"}"
+		],
+		"description": "Singleton pattern using sync.Once"
+	},
+	"Builder Pattern": {
+		"prefix": "builder",
+		"body": [
+			"type ${1:Builder} struct {",
+			"\t${2:field} ${3:type}",
+			"}",
+			"",
+			"func NewBuilder() *${1:Builder} {",
+			"\treturn &${1:Builder}{}",
+			"}",
+			"",
+			"func (b *${1:Builder}) With${4:Field}(value ${3:type}) *${1:Builder} {",
+			"\tb.${2:field} = value",
+			"\treturn b",
+			"}",
+			"",
+			"func (b *${1:Builder}) Build() ${5:Result} {",
+			"\treturn ${5:Result}{",
+			"\t\t${2:field}: b.${2:field},",
+			"\t}",
+			"}"
+		],
+		"description": "Builder pattern"
+	},
+	"Option Pattern": {
+		"prefix": "option",
+		"body": [
+			"type ${1:Option} func(*${2:Config})",
+			"",
+			"func With${3:Field}(value ${4:type}) ${1:Option} {",
+			"\treturn func(c *${2:Config}) {",
+			"\t\tc.${3:Field} = value",
+			"\t}",
+			"}",
+			"",
+			"func New${2:Config}(opts ...${1:Option}) *${2:Config} {",
+			"\tconfig := &${2:Config}{",
+			"\t\t$0",
+			"\t}",
+			"\tfor _, opt := range opts {",
+			"\t\topt(config)",
+			"\t}",
+			"\treturn config",
+			"}"
+		],
+		"description": "Functional option pattern"
+	},
+	"Retry Pattern": {
+		"prefix": "retry",
+		"body": [
+			"func ${1:retryOperation}(ctx context.Context, maxAttempts int, delay time.Duration) error {",
+			"\tvar lastErr error",
+			"\t",
+			"\tfor attempt := 1; attempt <= maxAttempts; attempt++ {",
+			"\t\tif err := ctx.Err(); err != nil {",
+			"\t\t\treturn fmt.Errorf(\"context cancelled: %w\", err)",
+			"\t\t}",
+			"\t\t",
+			"\t\tif err := ${2:operation}(); err == nil {",
+			"\t\t\treturn nil",
+			"\t\t} else {",
+			"\t\t\tlastErr = err",
+			"\t\t\tlog.Printf(\"attempt %d failed: %v\", attempt, err)",
+			"\t\t}",
+			"\t\t",
+			"\t\tif attempt < maxAttempts {",
+			"\t\t\ttime.Sleep(delay)",
+			"\t\t}",
+			"\t}",
+			"\t",
+			"\treturn fmt.Errorf(\"failed after %d attempts: %w\", maxAttempts, lastErr)",
+			"}"
+		],
+		"description": "Retry pattern with exponential backoff"
+	},
+	"Cache with TTL": {
+		"prefix": "cachettl",
+		"body": [
+			"type Cache struct {",
+			"\tdata map[string]cacheEntry",
+			"\tmu   sync.RWMutex",
+			"\tttl  time.Duration",
+			"}",
+			"",
+			"type cacheEntry struct {",
+			"\tvalue      interface{}",
+			"\texpiresAt time.Time",
+			"}",
+			"",
+			"func NewCache(ttl time.Duration) *Cache {",
+			"\treturn &Cache{",
+			"\t\tdata: make(map[string]cacheEntry),",
+			"\t\tttl:  ttl,",
+			"\t}",
+			"}",
+			"",
+			"func (c *Cache) Get(key string) (interface{}, bool) {",
+			"\tc.mu.RLock()",
+			"\tentry, exists := c.data[key]",
+			"\tc.mu.RUnlock()",
+			"",
+			"\tif !exists || time.Now().After(entry.expiresAt) {",
+			"\t\treturn nil, false",
+			"\t}",
+			"",
+			"\treturn entry.value, true",
+			"}",
+			"",
+			"func (c *Cache) Set(key string, value interface{}) {",
+			"\tc.mu.Lock()",
+			"\tdefer c.mu.Unlock()",
+			"",
+			"\tc.data[key] = cacheEntry{",
+			"\t\tvalue:      value,",
+			"\t\texpiresAt: time.Now().Add(c.ttl),",
+			"\t}",
+			"}",
+			"",
+			"func (c *Cache) Cleanup() {",
+			"\tc.mu.Lock()",
+			"\tdefer c.mu.Unlock()",
+			"",
+			"\tnow := time.Now()",
+			"\tfor key, entry := range c.data {",
+			"\t\tif now.After(entry.expiresAt) {",
+			"\t\t\tdelete(c.data, key)",
+			"\t\t}",
+			"\t}",
+			"}"
+		],
+		"description": "Cache with TTL and cleanup"
+	},
+	"Rate Limiter": {
+		"prefix": "ratelimit",
+		"body": [
+			"type RateLimiter struct {",
+			"\tlimit    int",
+			"\tinterval time.Duration",
+			"\trequests []time.Time",
+			"\tmu       sync.Mutex",
+			"}",
+			"",
+			"func NewRateLimiter(limit int, interval time.Duration) *RateLimiter {",
+			"\treturn &RateLimiter{",
+			"\t\tlimit:    limit,",
+			"\t\tinterval: interval,",
+			"\t\trequests: make([]time.Time, 0, limit),",
+			"\t}",
+			"}",
+			"",
+			"func (rl *RateLimiter) Allow() bool {",
+			"\trl.mu.Lock()",
+			"\tdefer rl.mu.Unlock()",
+			"",
+			"\tnow := time.Now()",
+			"\tcutoff := now.Add(-rl.interval)",
+			"",
+			"\t// Remove old requests",
+			"\ti := 0",
+			"\tfor i < len(rl.requests) && rl.requests[i].Before(cutoff) {",
+			"\t\ti++",
+			"\t}",
+			"\trl.requests = rl.requests[i:]",
+			"",
+			"\tif len(rl.requests) >= rl.limit {",
+			"\t\treturn false",
+			"\t}",
+			"",
+			"\trl.requests = append(rl.requests, now)",
+			"\treturn true",
+			"}"
+		],
+		"description": "Rate limiter implementation"
+	},
+	"Pipeline Pattern": {
+		"prefix": "pipeline",
+		"body": [
+			"func ${1:pipeline}(in <-chan ${2:Input}) <-chan ${3:Output} {",
+			"\tout := make(chan ${3:Output})",
+			"\tgo func() {",
+			"\t\tdefer close(out)",
+			"\t\tfor input := range in {",
+			"\t\t\tout <- ${4:process}(input)",
+			"\t\t}",
+			"\t}()",
+			"\treturn out",
+			"}",
+			"",
+			"func RunPipeline(inputs []${2:Input}) []${3:Output} {",
+			"\tin := make(chan ${2:Input})",
+			"\tgo func() {",
+			"\t\tdefer close(in)",
+			"\t\tfor _, input := range inputs {",
+			"\t\t\tin <- input",
+			"\t\t}",
+			"\t}()",
+			"",
+			"\t// Chain pipeline stages",
+			"\tstage1 := ${1:pipeline}(in)",
+			"\tstage2 := ${5:anotherPipeline}(stage1)",
+			"",
+			"\t// Collect results",
+			"\tvar results []${3:Output}",
+			"\tfor result := range stage2 {",
+			"\t\tresults = append(results, result)",
+			"\t}",
+			"\treturn results",
+			"}"
+		],
+		"description": "Pipeline pattern for data processing"
+	},
+	"Observer Pattern": {
+		"prefix": "observer",
+		"body": [
+			"type Observer interface {",
+			"\tNotify(event ${1:Event})",
+			"}",
+			"",
+			"type Subject struct {",
+			"\tobservers []Observer",
+			"\tmu        sync.RWMutex",
+			"}",
+			"",
+			"func (s *Subject) Register(observer Observer) {",
+			"\ts.mu.Lock()",
+			"\tdefer s.mu.Unlock()",
+			"\ts.observers = append(s.observers, observer)",
+			"}",
+			"",
+			"func (s *Subject) Unregister(observer Observer) {",
+			"\ts.mu.Lock()",
+			"\tdefer s.mu.Unlock()",
+			"\tfor i, obs := range s.observers {",
+			"\t\tif obs == observer {",
+			"\t\t\ts.observers = append(s.observers[:i], s.observers[i+1:]...)",
+			"\t\t\tbreak",
+			"\t\t}",
+			"\t}",
+			"}",
+			"",
+			"func (s *Subject) NotifyAll(event ${1:Event}) {",
+			"\ts.mu.RLock()",
+			"\tobservers := make([]Observer, len(s.observers))",
+			"\tcopy(observers, s.observers)",
+			"\ts.mu.RUnlock()",
+			"",
+			"\tfor _, observer := range observers {",
+			"\t\tobserver.Notify(event)",
+			"\t}",
+			"}"
+		],
+		"description": "Observer pattern"
+	},
+	"Template Method": {
+		"prefix": "template",
+		"body": [
+			"type ${1:Template} interface {",
+			"\t${2:Step1}() error",
+			"\t${3:Step2}() error",
+			"\t${4:Step3}() error",
+			"}",
+			"",
+			"func ExecuteTemplate(t ${1:Template}) error {",
+			"\tif err := t.${2:Step1}(); err != nil {",
+			"\t\treturn fmt.Errorf(\"step 1 failed: %w\", err)",
+			"\t}",
+			"",
+			"\tif err := t.${3:Step2}(); err != nil {",
+			"\t\treturn fmt.Errorf(\"step 2 failed: %w\", err)",
+			"\t}",
+			"",
+			"\tif err := t.${4:Step3}(); err != nil {",
+			"\t\treturn fmt.Errorf(\"step 3 failed: %w\", err)",
+			"\t}",
+			"",
+			"\treturn nil",
+			"}"
+		],
+		"description": "Template method pattern"
+	},
+	"Strategy Pattern": {
+		"prefix": "strategy",
+		"body": [
+			"type ${1:Strategy} interface {",
+			"\tExecute(${2:input}) ${3:output}",
+			"}",
+			"",
+			"type ${4:Context} struct {",
+			"\tstrategy ${1:Strategy}",
+			"}",
+			"",
+			"func (c *${4:Context}) SetStrategy(s ${1:Strategy}) {",
+			"\tc.strategy = s",
+			"}",
+			"",
+			"func (c *${4:Context}) ExecuteStrategy(input ${2:input}) ${3:output} {",
+			"\treturn c.strategy.Execute(input)",
+			"}"
+		],
+		"description": "Strategy pattern"
+	},
+	"Decorator Pattern": {
+		"prefix": "decorator",
+		"body": [
+			"type ${1:Component} interface {",
+			"\tOperation() ${2:result}",
+			"}",
+			"",
+			"type ${3:Decorator} struct {",
+			"\tcomponent ${1:Component}",
+			"}",
+			"",
+			"func (d *${3:Decorator}) Operation() ${2:result} {",
+			"\t$0",
+			"\treturn d.component.Operation()",
+			"}"
+		],
+		"description": "Decorator pattern"
+	},
+	"Adapter Pattern": {
+		"prefix": "adapter",
+		"body": [
+			"type ${1:Target} interface {",
+			"\tRequest() ${2:result}",
+			"}",
+			"",
+			"type ${3:Adapter} struct {",
+			"\tadaptee ${4:Adaptee}",
+			"}",
+			"",
+			"func (a *${3:Adapter}) Request() ${2:result} {",
+			"\treturn a.adaptee.${5:SpecificRequest}()",
+			"}"
+		],
+		"description": "Adapter pattern"
+	},
+	"Circuit Breaker": {
+		"prefix": "circuit",
+		"body": [
+			"type CircuitBreaker struct {",
+			"\tfailures     int",
+			"\tmaxFailures  int",
+			"\ttimeout      time.Duration",
+			"\tlastFailure  time.Time",
+			"\tstate        State",
+			"\tmu           sync.RWMutex",
+			"}",
+			"",
+			"type State int",
+			"",
+			"const (",
+			"\tStateClosed State = iota",
+			"\tStateOpen",
+			"\tStateHalfOpen",
+			")",
+			"",
+			"func (cb *CircuitBreaker) Execute(fn func() error) error {",
+			"\tcb.mu.RLock()",
+			"\tstate := cb.state",
+			"\tcb.mu.RUnlock()",
+			"",
+			"\tswitch state {",
+			"\tcase StateOpen:",
+			"\t\tif time.Since(cb.lastFailure) > cb.timeout {",
+			"\t\t\tcb.mu.Lock()",
+			"\t\t\tcb.state = StateHalfOpen",
+			"\t\t\tcb.mu.Unlock()",
+			"\t\t} else {",
+			"\t\t\treturn fmt.Errorf(\"circuit breaker is open\")",
+			"\t\t}",
+			"\tcase StateHalfOpen, StateClosed:",
+			"\t\t// Continue to execute",
+			"\t}",
+			"",
+			"\tif err := fn(); err != nil {",
+			"\t\tcb.recordFailure()",
+			"\t\treturn err",
+			"\t}",
+			"",
+			"\tcb.recordSuccess()",
+			"\treturn nil",
+			"}",
+			"",
+			"func (cb *CircuitBreaker) recordFailure() {",
+			"\tcb.mu.Lock()",
+			"\tdefer cb.mu.Unlock()",
+			"",
+			"\tcb.failures++",
+			"\tcb.lastFailure = time.Now()",
+			"",
+			"\tif cb.failures >= cb.maxFailures {",
+			"\t\tcb.state = StateOpen",
+			"\t}",
+			"}",
+			"",
+			"func (cb *CircuitBreaker) recordSuccess() {",
+			"\tcb.mu.Lock()",
+			"\tdefer cb.mu.Unlock()",
+			"",
+			"\tcb.failures = 0",
+			"\tcb.state = StateClosed",
+			"}"
+		],
+		"description": "Circuit breaker pattern"
+	},
+	"Bulkhead Pattern": {
+		"prefix": "bulkhead",
+		"body": [
+			"type Bulkhead struct {",
+			"\tsemaphore chan struct{}",
+			"\tmaxConcurrent int",
+			"}",
+			"",
+			"func NewBulkhead(maxConcurrent int) *Bulkhead {",
+			"\treturn &Bulkhead{",
+			"\t\tsemaphore:     make(chan struct{}, maxConcurrent),",
+			"\t\tmaxConcurrent: maxConcurrent,",
+			"\t}",
+			"}",
+			"",
+			"func (b *Bulkhead) Execute(fn func() error) error {",
+			"\tselect {",
+			"\tcase b.semaphore <- struct{}{}:",
+			"\t\tdefer func() { <-b.semaphore }()",
+			"\t\treturn fn()",
+			"\tdefault:",
+			"\t\treturn fmt.Errorf(\"bulkhead limit reached (%d concurrent)\", b.maxConcurrent)",
+			"\t}",
+			"}"
+		],
+		"description": "Bulkhead pattern for limiting concurrent operations"
+	},
+	// ========testing=========
+	"Test File Template": {
+		"prefix": "testfile",
+		"body": [
+			"package ${1:package_name}_test",
+			"",
+			"import (",
+			"\t\"testing\"",
+			"\t\"${2:github.com/your/package}\"",
+			"\t\"github.com/stretchr/testify/assert\"",
+			"\t\"github.com/stretchr/testify/require\"",
+			"\t\"github.com/stretchr/testify/mock\"",
+			"\t\"github.com/stretchr/testify/suite\"",
+			")",
+			"",
+			"$0"
+		],
+		"description": "Complete test file with testify imports"
+	},
+	"Basic Test with Assert": {
+		"prefix": "testa",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\t// Arrange",
+			"\t${2:expected} := ${3:value}",
+			"\t${4:actual} := ${5:functionCall}",
+			"",
+			"\t// Assert",
+			"\tassert.Equal(t, ${2:expected}, ${4:actual}, \"${6:message}\")",
+			"\tassert.NoError(t, ${7:err}, \"${8:error message}\")",
+			"}"
+		],
+		"description": "Basic test with assertions"
+	},
+	"Test with Require": {
+		"prefix": "testr",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\t// Arrange",
+			"\t${2:expected} := ${3:value}",
+			"",
+			"\t// Act",
+			"\t${4:actual}, err := ${5:functionCall}",
+			"\trequire.NoError(t, err, \"failed to ${6:operation}\")",
+			"",
+			"\t// Assert",
+			"\trequire.Equal(t, ${2:expected}, ${4:actual}, \"${7:message}\")",
+			"}"
+		],
+		"description": "Test with require assertions (stops on failure)"
+	},
+	"Unit Test Function": {
+		"prefix": "testfunc",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Unit test function"
+	},
+	"Test Subtest": {
+		"prefix": "testrun",
+		"body": [
+			"t.Run(\"${1:test name}\", func(t *testing.T) {",
+			"\t$0",
+			"})"
+		],
+		"description": "Test subtest"
+	},
+	"Table Driven Test Full": {
+		"prefix": "testtablefull",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\ttests := []struct {",
+			"\t\tname        string",
+			"\t\tinput       ${2:type}",
+			"\t\texpected    ${3:type}",
+			"\t\texpectErr   bool",
+			"\t\terrContains string",
+			"\t}{",
+			"\t\t{",
+			"\t\t\tname:      \"${4:success case}\",",
+			"\t\t\tinput:     ${5:value},",
+			"\t\t\texpected:  ${6:value},",
+			"\t\t\texpectErr: false,",
+			"\t\t},",
+			"\t\t{",
+			"\t\t\tname:         \"${7:error case}\",",
+			"\t\t\tinput:        ${8:value},",
+			"\t\t\texpectErr:    true,",
+			"\t\t\terrContains: \"${9:expected error}\",",
+			"\t\t},",
+			"\t}",
+			"",
+			"\tfor _, tt := range tests {",
+			"\t\tt.Run(tt.name, func(t *testing.T) {",
+			"\t\t\t// Act",
+			"\t\t\tactual, err := ${10:functionUnderTest}(tt.input)",
+			"",
+			"\t\t\t// Assert",
+			"\t\t\tif tt.expectErr {",
+			"\t\t\t\trequire.Error(t, err, \"expected error but got none\")",
+			"\t\t\t\tif tt.errContains != \"\" {",
+			"\t\t\t\t\tassert.Contains(t, err.Error(), tt.errContains)",
+			"\t\t\t\t}",
+			"\t\t\t\treturn",
+			"\t\t\t}",
+			"",
+			"\t\t\trequire.NoError(t, err, \"unexpected error\")",
+			"\t\t\tassert.Equal(t, tt.expected, actual)",
+			"\t\t})",
+			"\t}",
+			"}"
+		],
+		"description": "Complete table-driven test with error handling"
+	},
+	"Test Suite": {
+		"prefix": "testsuite",
+		"body": [
+			"type ${1:TestSuite} struct {",
+			"\tsuite.Suite",
+			"\t${2:mockDB} *MockDatabase",
+			"\t${3:service} *Service",
+			"}",
+			"",
+			"func Test${1:TestSuite}(t *testing.T) {",
+			"\tsuite.Run(t, new(${1:TestSuite}))",
+			"}",
+			"",
+			"func (s *${1:TestSuite}) SetupTest() {",
+			"\ts.${2:mockDB} = NewMockDatabase(s.T())",
+			"\ts.${3:service} = NewService(s.${2:mockDB})",
+			"}",
+			"",
+			"func (s *${1:TestSuite}) TearDownTest() {",
+			"\ts.${2:mockDB}.AssertExpectations(s.T())",
+			"}",
+			"",
+			"func (s *${1:TestSuite}) Test${4:FunctionName}() {",
+			"\t// Arrange",
+			"\texpected := ${5:value}",
+			"\ts.${2:mockDB}.On(\"${6:Method}\", ${7:args}).Return(${8:return}, nil).Once()",
+			"",
+			"\t// Act",
+			"\tactual, err := s.${3:service}.${4:FunctionName}(${9:input})",
+			"",
+			"\t// Assert",
+			"\ts.Require().NoError(err)",
+			"\ts.Assert().Equal(expected, actual)",
+			"}",
+			"",
+			"func (s *${1:TestSuite}) Test${10:FunctionName}_Error() {",
+			"\t// Arrange",
+			"\texpectedErr := errors.New(\"${11:expected error}\")",
+			"\ts.${2:mockDB}.On(\"${12:Method}\", ${13:args}).Return(nil, expectedErr).Once()",
+			"",
+			"\t// Act",
+			"\t_, err := s.${3:service}.${10:FunctionName}(${14:input})",
+			"",
+			"\t// Assert",
+			"\ts.Require().Error(err)",
+			"\ts.Assert().Equal(expectedErr, err)",
+			"}"
+		],
+		"description": "Complete test suite with testify suite"
+	},
+	"Mock Implementation": {
+		"prefix": "mock",
+		"body": [
+			"type Mock${1:Interface} struct {",
+			"\tmock.Mock",
+			"}",
+			"",
+			"func (m *Mock${1:Interface}) ${2:MethodName}(${3:args}) ${4:return} {",
+			"\targs := m.Called(${5:${3:args}})",
+			"\treturn args.Get(0).(${6:type}), args.Error(1)",
+			"}",
+			"",
+			"func NewMock${1:Interface}(t ${7:testing.TB}) *Mock${1:Interface} {",
+			"\tmock := &Mock${1:Interface}{}",
+			"\tmock.Test(t)",
+			"\tt.Cleanup(func() { mock.AssertExpectations(t) })",
+			"\treturn mock",
+			"}"
+		],
+		"description": "Mock implementation for an interface"
+	},
+	"Test Main with Setup": {
+		"prefix": "testmain",
+		"body": [
+			"func TestMain(m *testing.M) {",
+			"\t// Setup",
+			"\tdb := setupTestDB()",
+			"\tdefer teardownTestDB(db)",
+			"",
+			"\t// Run tests",
+			"\tcode := m.Run()",
+			"",
+			"\t// Teardown",
+			"\tcleanupTestResources()",
+			"",
+			"\tos.Exit(code)",
+			"}",
+			"",
+			"func setupTestDB() *sql.DB {",
+			"\tdb, err := sql.Open(\"postgres\", \"host=localhost port=5432 user=test dbname=test sslmode=disable\")",
+			"\tif err != nil {",
+			"\t\tlog.Fatal(err)",
+			"\t}",
+			"\treturn db",
+			"}",
+			"",
+			"func teardownTestDB(db *sql.DB) {",
+			"\tdb.Close()",
+			"}"
+		],
+		"description": "TestMain with setup and teardown"
+	},
+	"Parallel Test": {
+		"prefix": "testparallel",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\tt.Parallel()",
+			"",
+			"\ttests := []struct {",
+			"\t\tname string",
+			"\t\tinput ${2:type}",
+			"\t}{",
+			"\t\t{\"test1\", ${3:value}},",
+			"\t\t{\"test2\", ${4:value}},",
+			"\t}",
+			"",
+			"\tfor _, tt := range tests {",
+			"\t\ttt := tt // capture range variable",
+			"\t\tt.Run(tt.name, func(t *testing.T) {",
+			"\t\t\tt.Parallel()",
+			"\t\t\t$0",
+			"\t\t})",
+			"\t}",
+			"}"
+		],
+		"description": "Parallel test with captured range variable"
+	},
+	"Benchmark Test": {
+		"prefix": "benchmark",
+		"body": [
+			"func Benchmark${1:FunctionName}(b *testing.B) {",
+			"\t// Setup",
+			"\tinput := ${2:prepareInput}",
+			"\tb.ResetTimer()",
+			"",
+			"\tfor i := 0; i < b.N; i++ {",
+			"\t\t${3:functionUnderTest}(input)",
+			"\t}",
+			"}",
+			"",
+			"func Benchmark${1:FunctionName}_Parallel(b *testing.B) {",
+			"\tb.RunParallel(func(pb *testing.PB) {",
+			"\t\tinput := ${2:prepareInput}",
+			"\t\tfor pb.Next() {",
+			"\t\t\t${3:functionUnderTest}(input)",
+			"\t\t}",
+			"\t})",
+			"}"
+		],
+		"description": "Benchmark tests with parallel version"
+	},
+	"Fuzz Test": {
+		"prefix": "fuzztest",
+		"body": [
+			"func Fuzz${1:FunctionName}(f *testing.F) {",
+			"\t// Seed corpus",
+			"\tf.Add(${2:\"test input\"})",
+			"\tf.Add(${3:[]byte(\"test bytes\")})",
+			"",
+			"\tf.Fuzz(func(t *testing.T, input ${4:string}) {",
+			"\t\t// Skip invalid inputs",
+			"\t\tif len(input) > 100 {",
+			"\t\t\tt.Skip()",
+			"\t\t}",
+			"",
+			"\t\t// Test invariants",
+			"\t\tresult, err := ${5:functionUnderTest}(input)",
+			"\t\tif err != nil {",
+			"\t\t\treturn // Some errors are expected",
+			"\t\t}",
+			"",
+			"\t\t// Assert properties",
+			"\t\tassert.NotEmpty(t, result)",
+			"\t\tassert.Contains(t, result, input)",
+			"\t})",
+			"}"
+		],
+		"description": "Fuzz test with Go 1.18+"
+	},
+	"Golden File Test": {
+		"prefix": "goldentest",
+		"body": [
+			"func Test${1:FunctionName}_Golden(t *testing.T) {",
+			"\ttests := []struct {",
+			"\t\tname   string",
+			"\t\tinput  ${2:type}",
+			"\t}{",
+			"\t\t{\"simple case\", ${3:value}},",
+			"\t\t{\"complex case\", ${4:value}},",
+			"\t}",
+			"",
+			"\tfor _, tt := range tests {",
+			"\t\tt.Run(tt.name, func(t *testing.T) {",
+			"\t\t\t// Act",
+			"\t\t\tactual, err := ${5:functionUnderTest}(tt.input)",
+			"\t\t\trequire.NoError(t, err)",
+			"",
+			"\t\t\t// Golden file assertion",
+			"\t\t\tgoldenFile := filepath.Join(\"testdata\", tt.name+\".golden\")",
+			"\t\t\tif *update {",
+			"\t\t\t\t// Update golden file",
+			"\t\t\t\terr := os.WriteFile(goldenFile, []byte(actual), 0644)",
+			"\t\t\t\trequire.NoError(t, err, \"failed to update golden file\")",
+			"\t\t\t}",
+			"",
+			"\t\t\t// Read expected from golden file",
+			"\t\t\texpected, err := os.ReadFile(goldenFile)",
+			"\t\t\trequire.NoError(t, err, \"failed to read golden file\")",
+			"",
+			"\t\t\t// Assert",
+			"\t\t\tassert.Equal(t, string(expected), actual)",
+			"\t\t})",
+			"\t}",
+			"}",
+			"",
+			"var update = flag.Bool(\"update\", false, \"update golden files\")"
+		],
+		"description": "Golden file test pattern"
+	},
+	"HTTP Test Server": {
+		"prefix": "httptest",
+		"body": [
+			"func Test${1:Handler}(t *testing.T) {",
+			"\t// Setup test server",
+			"\tserver := httptest.NewServer(http.HandlerFunc(${1:Handler}))",
+			"\tdefer server.Close()",
+			"",
+			"\ttests := []struct {",
+			"\t\tname           string",
+			"\t\tmethod         string",
+			"\t\tpath           string",
+			"\t\tbody           string",
+			"\t\twantStatus     int",
+			"\t\twantBody       string",
+			"\t}{",
+			"\t\t{",
+			"\t\t\tname:       \"success\",",
+			"\t\t\tmethod:     \"GET\",",
+			"\t\t\tpath:       \"/api/test\",",
+			"\t\t\twantStatus: http.StatusOK,",
+			"\t\t\twantBody:   `{\"status\":\"ok\"}`,",
+			"\t\t},",
+			"\t}",
+			"",
+			"\tfor _, tt := range tests {",
+			"\t\tt.Run(tt.name, func(t *testing.T) {",
+			"\t\t\t// Create request",
+			"\t\t\treq, err := http.NewRequest(tt.method, server.URL+tt.path, strings.NewReader(tt.body))",
+			"\t\t\trequire.NoError(t, err)",
+			"\t\t\treq.Header.Set(\"Content-Type\", \"application/json\")",
+			"",
+			"\t\t\t// Execute request",
+			"\t\t\tresp, err := http.DefaultClient.Do(req)",
+			"\t\t\trequire.NoError(t, err)",
+			"\t\t\tdefer resp.Body.Close()",
+			"",
+			"\t\t\t// Read response",
+			"\t\t\tbody, err := io.ReadAll(resp.Body)",
+			"\t\t\trequire.NoError(t, err)",
+			"",
+			"\t\t\t// Assert",
+			"\t\t\tassert.Equal(t, tt.wantStatus, resp.StatusCode)",
+			"\t\t\tassert.JSONEq(t, tt.wantBody, string(body))",
+			"\t\t})",
+			"\t}",
+			"}"
+		],
+		"description": "HTTP handler test with test server"
+	},
+	"Test with Cleanup": {
+		"prefix": "testcleanup",
+		"body": [
+			"func Test${1:FunctionName}(t *testing.T) {",
+			"\t// Setup with cleanup",
+			"\tdb := setupTestDB(t)",
+			"\tlogger := setupTestLogger(t)",
+			"",
+			"\tt.Cleanup(func() {",
+			"\t\tlogger.Sync()",
+			"\t\tdb.Close()",
+			"\t})",
+			"",
+			"\t// Test",
+			"\t$0",
+			"}",
+			"",
+			"func setupTestDB(t testing.TB) *sql.DB {",
+			"\tdb, err := sql.Open(\"sqlite3\", \":memory:\")",
+			"\trequire.NoError(t, err, \"failed to setup test DB\")",
+			"",
+			"\t// Create tables",
+			"\t_, err = db.Exec(\"CREATE TABLE test (id INTEGER PRIMARY KEY, name TEXT)\")",
+			"\trequire.NoError(t, err)",
+			"",
+			"\treturn db",
+			"}"
+		],
+		"description": "Test with resource cleanup"
+	},
+	"Test Helpers": {
+		"prefix": "testhelper",
+		"body": [
+			"// ${1:helperName} is a test helper that ${2:description}",
+			"func ${1:helperName}(t testing.TB, ${3:args}) ${4:return} {",
+			"\tt.Helper()",
+			"",
+			"\t$0",
+			"}",
+			"",
+			"// must${5:FunctionName} is a test helper that fails the test on error",
+			"func must${5:FunctionName}(t testing.TB, ${6:args}) ${7:return} {",
+			"\tt.Helper()",
+			"",
+			"\tresult, err := ${8:functionCall}",
+			"\trequire.NoError(t, err)",
+			"\treturn result",
+			"}"
+		],
+		"description": "Test helper functions with t.Helper()"
+	},
+	"Assertion Snippets": {
+		"prefix": "assert",
+		"body": [
+			"assert.Equal(t, ${1:expected}, ${2:actual}, \"${3:message}\")"
+		],
+		"description": "Basic assertion"
+	},
+	"Assert Error": {
+		"prefix": "asserterr",
+		"body": [
+			"assert.Error(t, err, \"${1:expected error}\")",
+			"assert.ErrorContains(t, err, \"${2:expected substring}\")",
+			"assert.ErrorIs(t, err, ${3:expectedErr})"
+		],
+		"description": "Error assertions"
+	},
+	"Assert No Error": {
+		"prefix": "assertnoerr",
+		"body": [
+			"assert.NoError(t, err, \"${1:unexpected error}\")"
+		],
+		"description": "No error assertion"
+	},
+	"Assert True/False": {
+		"prefix": "assertbool",
+		"body": [
+			"assert.True(t, ${1:condition}, \"${2:message}\")",
+			"assert.False(t, ${3:condition}, \"${4:message}\")"
+		],
+		"description": "Boolean assertions"
+	},
+	"Assert Nil/Not Nil": {
+		"prefix": "assertnil",
+		"body": [
+			"assert.Nil(t, ${1:value}, \"${2:message}\")",
+			"assert.NotNil(t, ${3:value}, \"${4:message}\")"
+		],
+		"description": "Nil assertions"
+	},
+	"Assert Length": {
+		"prefix": "assertlen",
+		"body": [
+			"assert.Len(t, ${1:slice}, ${2:expectedLength}, \"${3:message}\")",
+			"assert.Empty(t, ${4:slice}, \"${5:message}\")",
+			"assert.NotEmpty(t, ${6:slice}, \"${7:message}\")"
+		],
+		"description": "Length and empty assertions"
+	},
+	"Assert Contains": {
+		"prefix": "assertcontains",
+		"body": [
+			"assert.Contains(t, ${1:container}, ${2:element}, \"${3:message}\")",
+			"assert.NotContains(t, ${4:container}, ${5:element}, \"${6:message}\")",
+			"assert.Subset(t, ${7:superset}, ${8:subset}, \"${9:message}\")"
+		],
+		"description": "Contains assertions"
+	},
+	"Assert JSON": {
+		"prefix": "assertjson",
+		"body": [
+			"assert.JSONEq(t, `${1:expectedJSON}`, `${2:actualJSON}`, \"${3:message}\")"
+		],
+		"description": "JSON equality assertion"
+	},
+	"Assert Eventually": {
+		"prefix": "asserteventually",
+		"body": [
+			"assert.Eventually(t, func() bool {",
+			"\treturn ${1:condition}",
+			"}, ${2:time.Second}, ${3:100*time.Millisecond}, \"${4:message}\")"
+		],
+		"description": "Eventually assertion for async operations"
+	},
+	"Assert Panics": {
+		"prefix": "assertpanic",
+		"body": [
+			"assert.Panics(t, func() {",
+			"\t${1:functionThatShouldPanic}()",
+			"}, \"${2:message}\")",
+			"",
+			"assert.PanicsWithValue(t, ${3:expectedValue}, func() {",
+			"\t${1:functionThatShouldPanic}()",
+			"}, \"${4:message}\")"
+		],
+		"description": "Panic assertions"
+	},
+	"Require Snippets": {
+		"prefix": "require",
+		"body": [
+			"require.Equal(t, ${1:expected}, ${2:actual}, \"${3:message}\")"
+		],
+		"description": "Require assertion (stops test on failure)"
+	},
+	"Mock Expectations": {
+		"prefix": "mockexpect",
+		"body": [
+			"${1:mock}.On(\"${2:MethodName}\", ${3:args}).Return(${4:return}, ${5:nil}).Once()",
+			"${1:mock}.On(\"${2:MethodName}\", mock.Anything).Return(${4:return}, ${5:nil}).Times(${6:3})",
+			"${1:mock}.On(\"${2:MethodName}\", mock.MatchedBy(func(arg ${7:type}) bool {",
+			"\treturn ${8:condition}",
+			"})).Return(${4:return}, ${5:nil})"
+		],
+		"description": "Mock expectations with testify/mock"
+	},
+	"Test Data Setup": {
+		"prefix": "testdata",
+		"body": [
+			"func createTest${1:Type}(t testing.TB) *${1:Type} {",
+			"\tt.Helper()",
+			"\treturn &${1:Type}{",
+			"\t\t${2:Field}: ${3:value},",
+			"\t\t$0",
+			"\t}",
+			"}",
+			"",
+			"func createTest${4:Type}WithOptions(t testing.TB, opts ...func(*${4:Type})) *${4:Type} {",
+			"\tt.Helper()",
+			"\tobj := &${4:Type}{",
+			"\t\t${5:Field}: ${6:value},",
+			"\t}",
+			"\tfor _, opt := range opts {",
+			"\t\topt(obj)",
+			"\t}",
+			"\treturn obj",
+			"}",
+			"",
+			"func with${7:Field}(value ${8:type}) func(*${4:Type}) {",
+			"\treturn func(obj *${4:Type}) {",
+			"\t\tobj.${7:Field} = value",
+			"\t}",
+			"}"
+		],
+		"description": "Test data creation helpers"
+	},
+	"Integration Test": {
+		"prefix": "integrationtest",
+		"body": [
+			"func Test${1:FunctionName}_Integration(t *testing.T) {",
+			"\tif testing.Short() {",
+			"\t\tt.Skip(\"skipping integration test in short mode\")",
+			"\t}",
+			"",
+			"\t// Setup external dependencies",
+			"\tdb := setupIntegrationDB(t)",
+			"\tdefer teardownIntegrationDB(t, db)",
+			"",
+			"\t// Run test",
+			"\t$0",
+			"}",
+			"",
+			"func setupIntegrationDB(t testing.TB) *sql.DB {",
+			"\tconnStr := os.Getenv(\"TEST_DB_CONNECTION\")",
+			"\trequire.NotEmpty(t, connStr, \"TEST_DB_CONNECTION must be set\")",
+			"",
+			"\tdb, err := sql.Open(\"postgres\", connStr)",
+			"\trequire.NoError(t, err)",
+			"",
+			"\t// Ping to verify connection",
+			"\tctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)",
+			"\tdefer cancel()",
+			"\trequire.NoError(t, db.PingContext(ctx))",
+			"",
+			"\treturn db",
+			"}"
+		],
+		"description": "Integration test with external dependencies"
+	},
+	"Concurrent Test": {
+		"prefix": "testconcurrent",
+		"body": [
+			"func Test${1:FunctionName}_Concurrent(t *testing.T) {",
+			"\tconst numGoroutines = 100",
+			"\tvar wg sync.WaitGroup",
+			"\twg.Add(numGoroutines)",
+			"",
+			"\tfor i := 0; i < numGoroutines; i++ {",
+			"\t\tgo func(id int) {",
+			"\t\t\tdefer wg.Done()",
+			"\t\t\t",
+			"\t\t\t// Test concurrent access",
+			"\t\t\tresult, err := ${2:functionUnderTest}()",
+			"\t\t\tassert.NoError(t, err, \"goroutine %d failed\", id)",
+			"\t\t\tassert.NotNil(t, result, \"goroutine %d got nil\", id)",
+			"\t\t}(i)",
+			"\t}",
+			"",
+			"\twg.Wait()",
+			"}"
+		],
+		"description": "Concurrent test for race conditions"
+	},
+	"Test with Timeout": {
+		"prefix": "testtimeout",
+		"body": [
+			"func Test${1:FunctionName}_Timeout(t *testing.T) {",
+			"\ttimeout := 5 * time.Second",
+			"\tctx, cancel := context.WithTimeout(context.Background(), timeout)",
+			"\tdefer cancel()",
+			"",
+			"\tdone := make(chan bool)",
+			"\tgo func() {",
+			"\t\t// Run test",
+			"\t\t${2:functionUnderTest}()",
+			"\t\tdone <- true",
+			"\t}()",
+			"",
+			"\tselect {",
+			"\tcase <-done:",
+			"\t\t// Test completed in time",
+			"\tcase <-ctx.Done():",
+			"\t\tt.Fatal(\"test timed out after\", timeout)",
+			"\t}",
+			"}"
+		],
+		"description": "Test with timeout to catch hangs"
+	},
+	"Property-based Test": {
+		"prefix": "propertytest",
+		"body": [
+			"func Test${1:Property}_PropertyBased(t *testing.T) {",
+			"\t// Define property: ${2:description}",
+			"\tproperty := func(${3:input} ${4:type}) bool {",
+			"\t\t// Preconditions",
+			"\t\tif !${5:precondition} {",
+			"\t\t\treturn true // Skip invalid inputs",
+			"\t\t}",
+			"",
+			"\t\t// Execute",
+			"\t\tresult := ${6:functionUnderTest}(${3:input})",
+			"",
+			"\t\t// Postconditions (property)",
+			"\t\treturn ${7:postcondition}",
+			"\t}",
+			"",
+			"\t// Quick check",
+			"\tif err := quick.Check(property, &quick.Config{",
+			"\t\tMaxCount: 1000,",
+			"\t}); err != nil {",
+			"\t\tt.Error(\"property violated:\", err)",
+			"\t}",
+			"}"
+		],
+		"description": "Property-based testing with quick.Check"
+	},
+	"Test Coverage Check": {
+		"prefix": "testcover",
+		"body": [
+			"func Test${1:FunctionName}_Coverage(t *testing.T) {",
+			"\t// Test all branches",
+			"\ttests := []struct {",
+			"\t\tname     string",
+			"\t\tinput    ${2:type}",
+			"\t\tcoverage string",
+			"\t}{",
+			"\t\t{\"branch1\", ${3:value}, \"happy path\"},",
+			"\t\t{\"branch2\", ${4:value}, \"error case\"},",
+			"\t\t{\"branch3\", ${5:value}, \"edge case\"},",
+			"\t\t{\"branch4\", ${6:value}, \"nil input\"},",
+			"\t\t{\"branch5\", ${7:value}, \"empty input\"},",
+			"\t\t{\"branch6\", ${8:value}, \"max boundary\"},",
+			"\t\t{\"branch7\", ${9:value}, \"min boundary\"},",
+			"\t}",
+			"",
+			"\tfor _, tt := range tests {",
+			"\t\tt.Run(tt.name, func(t *testing.T) {",
+			"\t\t\tt.Logf(\"Testing: %s\", tt.coverage)",
+			"\t\t\t$0",
+			"\t\t})",
+			"\t}",
+			"}"
+		],
+		"description": "Test designed for coverage analysis"
+	},
+	"Test Benchmark Comparison": {
+		"prefix": "benchcompare",
+		"body": [
+			"func Benchmark${1:FunctionName}_Comparison(b *testing.B) {",
+			"\tb.Run(\"${2:OldImplementation}\", func(b *testing.B) {",
+			"\t\tfor i := 0; i < b.N; i++ {",
+			"\t\t\t${3:oldImplementation}()",
+			"\t\t}",
+			"\t})",
+			"",
+			"\tb.Run(\"${4:NewImplementation}\", func(b *testing.B) {",
+			"\t\tfor i := 0; i < b.N; i++ {",
+			"\t\t\t${5:newImplementation}()",
+			"\t\t}",
+			"\t})",
+			"}"
+		],
+		"description": "Benchmark comparing two implementations"
+	},
+	"Test Error Matcher": {
+		"prefix": "errmatcher",
+		"body": [
+			"type errorMatcher struct {",
+			"\texpectedErr error",
+			"}",
+			"",
+			"func (m errorMatcher) Matches(x interface{}) bool {",
+			"\terr, ok := x.(error)",
+			"\tif !ok {",
+			"\t\treturn false",
+			"\t}",
+			"\treturn errors.Is(err, m.expectedErr)",
+			"}",
+			"",
+			"func (m errorMatcher) String() string {",
+			"\treturn fmt.Sprintf(\"is error: %v\", m.expectedErr)",
+			"}",
+			"",
+			"func IsError(expected error) gomock.Matcher {",
+			"\treturn &errorMatcher{expectedErr: expected}",
+			"}"
+		],
+		"description": "Custom error matcher for gomock"
+	},
+	"Test HTTP Round Tripper": {
+		"prefix": "mockroundtripper",
+		"body": [
+			"type mockRoundTripper struct {",
+			"\tresponses map[string]*http.Response",
+			"\terrors    map[string]error",
+			"\tmu        sync.RWMutex",
+			"}",
+			"",
+			"func (m *mockRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {",
+			"\tm.mu.RLock()",
+			"\tdefer m.mu.RUnlock()",
+			"",
+			"\tkey := req.Method + \" \" + req.URL.String()",
+			"\tif err, ok := m.errors[key]; ok {",
+			"\t\treturn nil, err",
+			"\t}",
+			"\tif resp, ok := m.responses[key]; ok {",
+			"\t\treturn resp, nil",
+			"\t}",
+			"\treturn nil, fmt.Errorf(\"no mock response for %s\", key)",
+			"}",
+			"",
+			"func (m *mockRoundTripper) SetResponse(method, url string, resp *http.Response) {",
+			"\tm.mu.Lock()",
+			"\tdefer m.mu.Unlock()",
+			"\tm.responses[method+\" \"+url] = resp",
+			"}"
+		],
+		"description": "Mock HTTP round tripper for testing HTTP clients"
+	},
+	"Test Context with Values": {
+		"prefix": "testctx",
+		"body": [
+			"func Test${1:FunctionName}_WithContext(t *testing.T) {",
+			"\t// Create context with test values",
+			"\tctx := context.WithValue(context.Background(), ${2:key}, ${3:value})",
+			"\tctx = context.WithValue(ctx, ${4:key2}, ${5:value2})",
+			"",
+			"\t// Add timeout",
+			"\tctx, cancel := context.WithTimeout(ctx, 5*time.Second)",
+			"\tdefer cancel()",
+			"",
+			"\t// Add cancellation for test",
+			"\tctx, cancel = context.WithCancel(ctx)",
+			"\tdefer cancel()",
+			"",
+			"\t// Test with context",
+			"\tresult, err := ${6:functionUnderTest}(ctx)",
+			"\tassert.NoError(t, err)",
+			"\t$0",
+			"}"
+		],
+		"description": "Test with various context configurations"
+	},
+	"Test Race Detection": {
+		"prefix": "testrace",
+		"body": [
+			"func Test${1:FunctionName}_Race(t *testing.T) {",
+			"\t// Enable race detection",
+			"\tif race.Enabled {",
+			"\t\tt.Log(\"race detector enabled\")",
+			"\t}",
+			"",
+			"\t// Test concurrent access",
+			"\tvar shared ${2:int}",
+			"\tconst numGoroutines = 100",
+			"\tvar wg sync.WaitGroup",
+			"\twg.Add(numGoroutines)",
+			"",
+			"\tfor i := 0; i < numGoroutines; i++ {",
+			"\t\tgo func() {",
+			"\t\t\tdefer wg.Done()",
+			"\t\t\t// Concurrent read/write to detect races",
+			"\t\t\tshared = ${3:functionUnderTest}()",
+			"\t\t}()",
+			"\t}",
+			"",
+			"\twg.Wait()",
+			"}"
+		],
+		"description": "Test specifically designed for race detection"
+	},
+	"Test Shuffle": {
+		"prefix": "testshuffle",
+		"body": [
+			"func Test${1:FunctionName}_Shuffled(t *testing.T) {",
+			"\t// Seed random for reproducible tests",
+			"\trand.Seed(${2:42})",
+			"",
+			"\ttests := []struct {",
+			"\t\tname string",
+			"\t\tinput ${3:type}",
+			"\t}{",
+			"\t\t$0",
+			"\t}",
+			"",
+			"\t// Shuffle tests to avoid order dependencies",
+			"\trand.Shuffle(len(tests), func(i, j int) {",
+			"\t\ttests[i], tests[j] = tests[j], tests[i]",
+			"\t})",
+			"",
+			"\tfor _, tt := range tests {",
+			"\t\tt.Run(tt.name, func(t *testing.T) {",
+			"\t\t\t// Test",
+			"\t\t})",
+			"\t}",
+			"}"
+		],
+		"description": "Test with shuffled execution order"
+	},
+	"Test Skipper": {
+		"prefix": "testskip",
+		"body": [
+			"func Test${1:FunctionName}_Conditional(t *testing.T) {",
+			"\t// Skip based on runtime conditions",
+			"\tif runtime.GOOS != \"linux\" {",
+			"\t\tt.Skip(\"test only runs on Linux\")",
+			"\t}",
+			"",
+			"\tif os.Getenv(\"INTEGRATION\") != \"true\" {",
+			"\t\tt.Skip(\"set INTEGRATION=true to run this test\")",
+			"\t}",
+			"",
+			"\tif ${2:someCondition} {",
+			"\t\tt.Skip(\"skipping because: ${3:reason}\")",
+			"\t}",
+			"",
+			"\t// Run test",
+			"\t$0",
+			"}"
+		],
+		"description": "Test with conditional skipping"
+	}
+	// ========add more=========
+	// ========add more=========
+}
