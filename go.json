@@ -1,5 +1,5 @@
 {
-/*
+	/*
 search for sections - // ========
 */
 	// Place your snippets for go here. Each snippet is defined under a snippet name and has a prefix, body and 
@@ -1081,7 +1081,7 @@ search for sections - // ========
 	},
 	// ========testing=========
 	"Test File Template": {
-		"prefix": "testfile",
+		"prefix": "testfile_test",
 		"body": [
 			"package ${1:package_name}_test",
 			"",
@@ -1099,7 +1099,7 @@ search for sections - // ========
 		"description": "Complete test file with testify imports"
 	},
 	"Basic Test with Assert": {
-		"prefix": "testa",
+		"prefix": "testa_test",
 		"body": [
 			"func Test${1:FunctionName}(t *testing.T) {",
 			"\t// Arrange",
@@ -1114,7 +1114,7 @@ search for sections - // ========
 		"description": "Basic test with assertions"
 	},
 	"Test with Require": {
-		"prefix": "testr",
+		"prefix": "testr_test",
 		"body": [
 			"func Test${1:FunctionName}(t *testing.T) {",
 			"\t// Arrange",
@@ -1131,7 +1131,7 @@ search for sections - // ========
 		"description": "Test with require assertions (stops on failure)"
 	},
 	"Unit Test Function": {
-		"prefix": "testfunc",
+		"prefix": "testfunc_test",
 		"body": [
 			"func Test${1:FunctionName}(t *testing.T) {",
 			"\t$0",
@@ -1140,7 +1140,7 @@ search for sections - // ========
 		"description": "Unit test function"
 	},
 	"Test Subtest": {
-		"prefix": "testrun",
+		"prefix": "testrun_test",
 		"body": [
 			"t.Run(\"${1:test name}\", func(t *testing.T) {",
 			"\t$0",
@@ -1149,7 +1149,7 @@ search for sections - // ========
 		"description": "Test subtest"
 	},
 	"Table Driven Test Full": {
-		"prefix": "testtablefull",
+		"prefix": "testtablefull_test",
 		"body": [
 			"func Test${1:FunctionName}(t *testing.T) {",
 			"\ttests := []struct {",
@@ -1196,7 +1196,7 @@ search for sections - // ========
 		"description": "Complete table-driven test with error handling"
 	},
 	"Test Suite": {
-		"prefix": "testsuite",
+		"prefix": "testsuite_test",
 		"body": [
 			"type ${1:TestSuite} struct {",
 			"\tsuite.Suite",
@@ -1246,7 +1246,7 @@ search for sections - // ========
 		"description": "Complete test suite with testify suite"
 	},
 	"Mock Implementation": {
-		"prefix": "mock",
+		"prefix": "mock_test",
 		"body": [
 			"type Mock${1:Interface} struct {",
 			"\tmock.Mock",
@@ -1267,7 +1267,7 @@ search for sections - // ========
 		"description": "Mock implementation for an interface"
 	},
 	"Test Main with Setup": {
-		"prefix": "testmain",
+		"prefix": "testmain_test",
 		"body": [
 			"func TestMain(m *testing.M) {",
 			"\t// Setup",
@@ -1298,7 +1298,7 @@ search for sections - // ========
 		"description": "TestMain with setup and teardown"
 	},
 	"Parallel Test": {
-		"prefix": "testparallel",
+		"prefix": "testparallel_test",
 		"body": [
 			"func Test${1:FunctionName}(t *testing.T) {",
 			"\tt.Parallel()",
@@ -1323,7 +1323,7 @@ search for sections - // ========
 		"description": "Parallel test with captured range variable"
 	},
 	"Benchmark Test": {
-		"prefix": "benchmark",
+		"prefix": "benchmark_test",
 		"body": [
 			"func Benchmark${1:FunctionName}(b *testing.B) {",
 			"\t// Setup",
@@ -1347,7 +1347,7 @@ search for sections - // ========
 		"description": "Benchmark tests with parallel version"
 	},
 	"Fuzz Test": {
-		"prefix": "fuzztest",
+		"prefix": "fuzztest_test",
 		"body": [
 			"func Fuzz${1:FunctionName}(f *testing.F) {",
 			"\t// Seed corpus",
@@ -1375,7 +1375,7 @@ search for sections - // ========
 		"description": "Fuzz test with Go 1.18+"
 	},
 	"Golden File Test": {
-		"prefix": "goldentest",
+		"prefix": "goldentest_test",
 		"body": [
 			"func Test${1:FunctionName}_Golden(t *testing.T) {",
 			"\ttests := []struct {",
@@ -1415,7 +1415,7 @@ search for sections - // ========
 		"description": "Golden file test pattern"
 	},
 	"HTTP Test Server": {
-		"prefix": "httptest",
+		"prefix": "httptest_test",
 		"body": [
 			"func Test${1:Handler}(t *testing.T) {",
 			"\t// Setup test server",
@@ -1465,7 +1465,7 @@ search for sections - // ========
 		"description": "HTTP handler test with test server"
 	},
 	"Test with Cleanup": {
-		"prefix": "testcleanup",
+		"prefix": "testcleanup_test",
 		"body": [
 			"func Test${1:FunctionName}(t *testing.T) {",
 			"\t// Setup with cleanup",
@@ -1495,7 +1495,7 @@ search for sections - // ========
 		"description": "Test with resource cleanup"
 	},
 	"Test Helpers": {
-		"prefix": "testhelper",
+		"prefix": "testhelper_test",
 		"body": [
 			"// ${1:helperName} is a test helper that ${2:description}",
 			"func ${1:helperName}(t testing.TB, ${3:args}) ${4:return} {",
@@ -1516,14 +1516,14 @@ search for sections - // ========
 		"description": "Test helper functions with t.Helper()"
 	},
 	"Assertion Snippets": {
-		"prefix": "assert",
+		"prefix": "assert_test",
 		"body": [
 			"assert.Equal(t, ${1:expected}, ${2:actual}, \"${3:message}\")"
 		],
 		"description": "Basic assertion"
 	},
 	"Assert Error": {
-		"prefix": "asserterr",
+		"prefix": "asserterr_test",
 		"body": [
 			"assert.Error(t, err, \"${1:expected error}\")",
 			"assert.ErrorContains(t, err, \"${2:expected substring}\")",
@@ -1532,14 +1532,14 @@ search for sections - // ========
 		"description": "Error assertions"
 	},
 	"Assert No Error": {
-		"prefix": "assertnoerr",
+		"prefix": "assertnoerr_test",
 		"body": [
 			"assert.NoError(t, err, \"${1:unexpected error}\")"
 		],
 		"description": "No error assertion"
 	},
 	"Assert True/False": {
-		"prefix": "assertbool",
+		"prefix": "assertbool_test",
 		"body": [
 			"assert.True(t, ${1:condition}, \"${2:message}\")",
 			"assert.False(t, ${3:condition}, \"${4:message}\")"
@@ -1547,7 +1547,7 @@ search for sections - // ========
 		"description": "Boolean assertions"
 	},
 	"Assert Nil/Not Nil": {
-		"prefix": "assertnil",
+		"prefix": "assertnil_test",
 		"body": [
 			"assert.Nil(t, ${1:value}, \"${2:message}\")",
 			"assert.NotNil(t, ${3:value}, \"${4:message}\")"
@@ -1555,7 +1555,7 @@ search for sections - // ========
 		"description": "Nil assertions"
 	},
 	"Assert Length": {
-		"prefix": "assertlen",
+		"prefix": "assertlen_test",
 		"body": [
 			"assert.Len(t, ${1:slice}, ${2:expectedLength}, \"${3:message}\")",
 			"assert.Empty(t, ${4:slice}, \"${5:message}\")",
@@ -1564,7 +1564,7 @@ search for sections - // ========
 		"description": "Length and empty assertions"
 	},
 	"Assert Contains": {
-		"prefix": "assertcontains",
+		"prefix": "assertcontains_test",
 		"body": [
 			"assert.Contains(t, ${1:container}, ${2:element}, \"${3:message}\")",
 			"assert.NotContains(t, ${4:container}, ${5:element}, \"${6:message}\")",
@@ -1573,14 +1573,14 @@ search for sections - // ========
 		"description": "Contains assertions"
 	},
 	"Assert JSON": {
-		"prefix": "assertjson",
+		"prefix": "assertjson_test",
 		"body": [
 			"assert.JSONEq(t, `${1:expectedJSON}`, `${2:actualJSON}`, \"${3:message}\")"
 		],
 		"description": "JSON equality assertion"
 	},
 	"Assert Eventually": {
-		"prefix": "asserteventually",
+		"prefix": "asserteventually_test",
 		"body": [
 			"assert.Eventually(t, func() bool {",
 			"\treturn ${1:condition}",
@@ -1589,7 +1589,7 @@ search for sections - // ========
 		"description": "Eventually assertion for async operations"
 	},
 	"Assert Panics": {
-		"prefix": "assertpanic",
+		"prefix": "assertpanic_test",
 		"body": [
 			"assert.Panics(t, func() {",
 			"\t${1:functionThatShouldPanic}()",
@@ -1602,14 +1602,14 @@ search for sections - // ========
 		"description": "Panic assertions"
 	},
 	"Require Snippets": {
-		"prefix": "require",
+		"prefix": "require_test",
 		"body": [
 			"require.Equal(t, ${1:expected}, ${2:actual}, \"${3:message}\")"
 		],
 		"description": "Require assertion (stops test on failure)"
 	},
 	"Mock Expectations": {
-		"prefix": "mockexpect",
+		"prefix": "mockexpect_test",
 		"body": [
 			"${1:mock}.On(\"${2:MethodName}\", ${3:args}).Return(${4:return}, ${5:nil}).Once()",
 			"${1:mock}.On(\"${2:MethodName}\", mock.Anything).Return(${4:return}, ${5:nil}).Times(${6:3})",
@@ -1620,7 +1620,7 @@ search for sections - // ========
 		"description": "Mock expectations with testify/mock"
 	},
 	"Test Data Setup": {
-		"prefix": "testdata",
+		"prefix": "testdata_test",
 		"body": [
 			"func createTest${1:Type}(t testing.TB) *${1:Type} {",
 			"\tt.Helper()",
@@ -1650,7 +1650,7 @@ search for sections - // ========
 		"description": "Test data creation helpers"
 	},
 	"Integration Test": {
-		"prefix": "integrationtest",
+		"prefix": "integrationtest_test",
 		"body": [
 			"func Test${1:FunctionName}_Integration(t *testing.T) {",
 			"\tif testing.Short() {",
@@ -1683,7 +1683,7 @@ search for sections - // ========
 		"description": "Integration test with external dependencies"
 	},
 	"Concurrent Test": {
-		"prefix": "testconcurrent",
+		"prefix": "testconcurrent_test",
 		"body": [
 			"func Test${1:FunctionName}_Concurrent(t *testing.T) {",
 			"\tconst numGoroutines = 100",
@@ -1707,7 +1707,7 @@ search for sections - // ========
 		"description": "Concurrent test for race conditions"
 	},
 	"Test with Timeout": {
-		"prefix": "testtimeout",
+		"prefix": "testtimeout_test",
 		"body": [
 			"func Test${1:FunctionName}_Timeout(t *testing.T) {",
 			"\ttimeout := 5 * time.Second",
@@ -1732,7 +1732,7 @@ search for sections - // ========
 		"description": "Test with timeout to catch hangs"
 	},
 	"Property-based Test": {
-		"prefix": "propertytest",
+		"prefix": "propertytest_test",
 		"body": [
 			"func Test${1:Property}_PropertyBased(t *testing.T) {",
 			"\t// Define property: ${2:description}",
@@ -1760,7 +1760,7 @@ search for sections - // ========
 		"description": "Property-based testing with quick.Check"
 	},
 	"Test Coverage Check": {
-		"prefix": "testcover",
+		"prefix": "testcover_test",
 		"body": [
 			"func Test${1:FunctionName}_Coverage(t *testing.T) {",
 			"\t// Test all branches",
@@ -1789,7 +1789,7 @@ search for sections - // ========
 		"description": "Test designed for coverage analysis"
 	},
 	"Test Benchmark Comparison": {
-		"prefix": "benchcompare",
+		"prefix": "benchcompare_test",
 		"body": [
 			"func Benchmark${1:FunctionName}_Comparison(b *testing.B) {",
 			"\tb.Run(\"${2:OldImplementation}\", func(b *testing.B) {",
@@ -1808,7 +1808,7 @@ search for sections - // ========
 		"description": "Benchmark comparing two implementations"
 	},
 	"Test Error Matcher": {
-		"prefix": "errmatcher",
+		"prefix": "errmatcher_test",
 		"body": [
 			"type errorMatcher struct {",
 			"\texpectedErr error",
@@ -1833,7 +1833,7 @@ search for sections - // ========
 		"description": "Custom error matcher for gomock"
 	},
 	"Test HTTP Round Tripper": {
-		"prefix": "mockroundtripper",
+		"prefix": "mockroundtripper_test",
 		"body": [
 			"type mockRoundTripper struct {",
 			"\tresponses map[string]*http.Response",
@@ -1864,7 +1864,7 @@ search for sections - // ========
 		"description": "Mock HTTP round tripper for testing HTTP clients"
 	},
 	"Test Context with Values": {
-		"prefix": "testctx",
+		"prefix": "testctx_test",
 		"body": [
 			"func Test${1:FunctionName}_WithContext(t *testing.T) {",
 			"\t// Create context with test values",
@@ -1888,7 +1888,7 @@ search for sections - // ========
 		"description": "Test with various context configurations"
 	},
 	"Test Race Detection": {
-		"prefix": "testrace",
+		"prefix": "testrace_test",
 		"body": [
 			"func Test${1:FunctionName}_Race(t *testing.T) {",
 			"\t// Enable race detection",
@@ -1916,7 +1916,7 @@ search for sections - // ========
 		"description": "Test specifically designed for race detection"
 	},
 	"Test Shuffle": {
-		"prefix": "testshuffle",
+		"prefix": "testshuffle_test",
 		"body": [
 			"func Test${1:FunctionName}_Shuffled(t *testing.T) {",
 			"\t// Seed random for reproducible tests",
@@ -1944,7 +1944,7 @@ search for sections - // ========
 		"description": "Test with shuffled execution order"
 	},
 	"Test Skipper": {
-		"prefix": "testskip",
+		"prefix": "testskip_test",
 		"body": [
 			"func Test${1:FunctionName}_Conditional(t *testing.T) {",
 			"\t// Skip based on runtime conditions",
@@ -1965,7 +1965,250 @@ search for sections - // ========
 			"}"
 		],
 		"description": "Test with conditional skipping"
+	},
+	// ========assert=========
+	"assert.full.file": {
+		"prefix": "assertfile_assert",
+		"body": [
+			"package assert",
+			"",
+			"// Minimal, explicit assertion helpers for Go tests.",
+			"//",
+			"// Design goals:",
+			"// - No reflection",
+			"// - One assertion = one intent",
+			"// - Early exits",
+			"// - Clear failure messages with type info",
+			"",
+			"import (",
+			"\t\"errors\"",
+			"\t\"testing\"",
+			")",
+			"",
+			"// Equal fails if got != want",
+			"func Equal[T comparable](t *testing.T, got, want T) {",
+			"\tt.Helper()",
+			"",
+			"\tif got == want {",
+			"\t\treturn",
+			"\t}",
+			"",
+			"\tt.Fatalf(\"expected (%T) %v, got (%T) %v\", want, want, got, got)",
+			"}",
+			"",
+			"// similar to Equal, but prefixes a custom message to the failure",
+			"//",
+			"// ex : response body: expected (string) upstream-responsea, got (string) upstream-response",
+			"func EqualMsg[T comparable](t *testing.T, msg string, got, want T) {",
+			"\tt.Helper()",
+			"",
+			"\tif got == want {",
+			"\t\treturn",
+			"\t}",
+			"",
+			"\tt.Fatalf(",
+			"\t\t\"%s: expected (%T) %v, got (%T) %v\",",
+			"\t\tmsg,",
+			"\t\twant, want,",
+			"\t\tgot, got,",
+			"\t)",
+			"}",
+			"",
+			"// NotEqual fails if got == notWant",
+			"func NotEqual[T comparable](t *testing.T, got, notWant T) {",
+			"\tt.Helper()",
+			"",
+			"\tif got != notWant {",
+			"\t\treturn",
+			"\t}",
+			"",
+			"\tt.Fatalf(\"did not expect (%T) %v\", got, got)",
+			"}",
+			"",
+			"// SliceEqual checks length and order",
+			"func SliceEqual[T comparable](t *testing.T, got, want []T) {",
+			"\tt.Helper()",
+			"",
+			"\tif len(got) != len(want) {",
+			"\t\tt.Fatalf(\"length mismatch (%T): %d vs %d\", got, len(got), len(want))",
+			"\t}",
+			"",
+			"\tfor i := range got {",
+			"\t\tif got[i] != want[i] {",
+			"\t\t\tt.Fatalf(\"index %d (%T): %v != %v\", i, got[i], got[i], want[i])",
+			"\t\t}",
+			"\t}",
+			"}",
+			"",
+			"// NoError fails if err != nil",
+			"func NoError(t *testing.T, err error) {",
+			"\tt.Helper()",
+			"",
+			"\tif err == nil {",
+			"\t\treturn",
+			"\t}",
+			"",
+			"\tt.Fatalf(\"unexpected error (%T): %v\", err, err)",
+			"}",
+			"",
+			"// ErrorIs fails if err is not target",
+			"func ErrorIs(t *testing.T, err, target error) {",
+			"\tt.Helper()",
+			"",
+			"\tif errors.Is(err, target) {",
+			"\t\treturn",
+			"\t}",
+			"",
+			"\tt.Fatalf(\"expected error (%T) %v, got (%T) %v\", target, target, err, err)",
+			"}",
+			"",
+			"// Nil fails if pointer is not nil",
+			"func Nil[T any](t *testing.T, v *T) {",
+			"\tt.Helper()",
+			"",
+			"\tif v == nil {",
+			"\t\treturn",
+			"\t}",
+			"",
+			"\tt.Fatalf(\"expected nil (*%T), got %v\", *v, *v)",
+			"}",
+			"",
+			"// NotNil fails if pointer is nil",
+			"func NotNil[T any](t *testing.T, v *T) {",
+			"\tt.Helper()",
+			"",
+			"\tif v != nil {",
+			"\t\treturn",
+			"\t}",
+			"",
+			"\tvar zero T",
+			"\tt.Fatalf(\"expected non-nil (*%T)\", zero)",
+			"}"
+		],
+		"description": "Create full assert utility file (drop-in, no deps)"
+	},
+	"assert.Equal": {
+		"prefix": "aeq_assert",
+		"body": [
+			"assert.Equal(t, ${1:got}, ${2:want})"
+		],
+		"description": "assert Equal"
+	},
+	"assert.table.EqualMsg": {
+		"prefix": "atablemsg_assert",
+		"body": [
+			"tests := []struct {",
+			"\tname string",
+			"\tgot  ${1:type}",
+			"\twant ${1:type}",
+			"}{",
+			"\t{\"${2:case-name}\", ${3:got}, ${4:want}},",
+			"}",
+			"",
+			"for _, tc := range tests {",
+			"\tt.Run(tc.name, func(t *testing.T) {",
+			"\t\tassert.EqualMsg(t, tc.name, tc.got, tc.want)",
+			"\t})",
+			"}"
+		],
+		"description": "table test for assert.EqualMsg"
+	},
+	"assert.NotEqual": {
+		"prefix": "aneq_assert",
+		"body": [
+			"assert.NotEqual(t, ${1:got}, ${2:notWant})"
+		],
+		"description": "assert NotEqual"
+	},
+	"assert.SliceEqual": {
+		"prefix": "aseq_assert",
+		"body": [
+			"assert.SliceEqual(t, ${1:got}, ${2:want})"
+		],
+		"description": "assert SliceEqual"
+	},
+	"assert.NoError": {
+		"prefix": "anoerr_assert",
+		"body": [
+			"assert.NoError(t, ${1:err})"
+		],
+		"description": "assert NoError"
+	},
+	"assert.ErrorIs": {
+		"prefix": "aerris_assert",
+		"body": [
+			"assert.ErrorIs(t, ${1:err}, ${2:targetErr})"
+		],
+		"description": "assert ErrorIs"
+	},
+	"assert.Nil": {
+		"prefix": "anil_assert",
+		"body": [
+			"assert.Nil(t, ${1:ptr})"
+		],
+		"description": "assert Nil"
+	},
+	"assert.NotNil": {
+		"prefix": "annil_assert",
+		"body": [
+			"assert.NotNil(t, ${1:ptr})"
+		],
+		"description": "assert NotNil"
+	},
+	"assert.TestAssertUtilities": {
+		"prefix": "atau_assert",
+		"body": [
+			"package main",
+			"",
+			"import (",
+			"\t\"day_07_build_your_own_reverse_proxy/assert\"",
+			"\t\"errors\"",
+			"\t\"fmt\"",
+			"\t\"testing\"",
+			")",
+			"",
+			"// This test validates the assert package itself.",
+			"// If this fails, do NOT trust other test failures.",
+			"func TestAssertUtilities(t *testing.T) {",
+			"\t// Equal / NotEqual",
+			"\tgot := 10",
+			"\twant := 10",
+			"\tnotWant := 20",
+			"",
+			"\tassert.Equal(t, got, want)",
+			"\tassert.NotEqual(t, got, notWant)",
+			"",
+			"\t// Nil / NotNil",
+			"\ttype User struct {",
+			"\t\tID int",
+			"\t}",
+			"",
+			"\tvar nilUser *User",
+			"\tuser := &User{ID: 1}",
+			"",
+			"\tassert.Nil(t, nilUser)",
+			"\tassert.NotNil(t, user)",
+			"",
+			"\t// SliceEqual",
+			"\tgotSlice := []int{1, 2, 3}",
+			"\twantSlice := []int{1, 2, 3}",
+			"",
+			"\tassert.SliceEqual(t, gotSlice, wantSlice)",
+			"",
+			"\t// ErrorIs / NoError",
+			"\tvar targetErr = errors.New(\"target error\")",
+			"",
+			"\twrappedErr := fmt.Errorf(\"wrapped: %w\", targetErr)",
+			"\tnoErr := error(nil)",
+			"",
+			"\tassert.ErrorIs(t, wrappedErr, targetErr)",
+			"\tassert.NoError(t, noErr)",
+			"}",
+			""
+		],
+		"description": "TestAssertUtilities"
 	}
+	// ========add more=========
 	// ========add more=========
 	// ========add more=========
 }
