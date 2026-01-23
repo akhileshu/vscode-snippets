@@ -59,7 +59,7 @@ search for sections - // ========
 	"Method Declaration": {
 		"prefix": "method",
 		"body": [
-			"func (${1:receiver}) ${2:MethodName}(${3:args}) ${4:returnType} {",
+			"func (${1:r ReceiverStruct}) ${2:MethodName}(${3:args}) ${4:returnType} {",
 			"\t$0",
 			"}"
 		],
@@ -2099,8 +2099,8 @@ search for sections - // ========
 		"body": [
 			"tests := []struct {",
 			"\tname string",
-			"\tgot  ${1:type}",
-			"\twant ${1:type}",
+			"\tgot  ${1:any}",
+			"\twant ${1:any}",
 			"}{",
 			"\t{\"${2:case-name}\", ${3:got}, ${4:want}},",
 			"}",
